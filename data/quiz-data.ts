@@ -227,9 +227,9 @@ export const quizData: QuizData = {
           },
           { id: "d", text: "Uzol E" },
         ],
-        correctAnswers: ["b"],
+        correctAnswers: ["a"],
         explanation:
-          "Uniform-cost search vždy rozvíja uzol s najmenšími doterajšími nákladmi (najnižšou hodnotou cesty). V danom stave má najnižšiu hodnotu uzol D.",
+          "Uniform-cost search vždy rozvíja uzol s najmenšími doterajšími nákladmi (najnižšou hodnotou cesty). V danom stave má najnižšiu hodnotu uzol B.",
       },
       {
         id: 12,
