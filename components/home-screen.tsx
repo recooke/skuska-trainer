@@ -34,7 +34,7 @@ export default function HomeScreen({ onSelect }: Props) {
             onClick={() => onSelect("extra")}
             className="rounded-2xl border border-slate-300 bg-white px-6 py-4 text-lg font-semibold text-slate-900 shadow-sm transition hover:bg-slate-50 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
           >
-            Možné otázky ohľadom obsahu prednášky (Už čoskoro)
+            Možné otázky ohľadom obsahu prednášky
           </motion.button>
         </div>
       </motion.div>

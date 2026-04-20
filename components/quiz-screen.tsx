@@ -3,7 +3,12 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { quizData } from "@/data/quiz-data";
-import { arraysEqualAsSets } from "@/lib/utils";
+import {
+  arraysEqualAsSets,
+  createSeededRandom,
+  getRandomSeed,
+  shuffleArray,
+} from "@/lib/utils";
 import { QuizMode } from "@/types/quiz";
 import QuestionMedia from "./question-media";
 import ResultsScreen from "./results-screen";
@@ -19,10 +24,25 @@ export default function QuizScreen({ mode, onBack }: Props) {
   const [checkedQuestions, setCheckedQuestions] = useState<
     Record<number, boolean>
   >({});
+  const [shuffleEnabled, setShuffleEnabled] = useState(true);
+  const [shuffleSeed, setShuffleSeed] = useState(getRandomSeed);
   const [finished, setFinished] = useState(false);
 
+  const displayedQuestions = useMemo(() => {
+    if (!shuffleEnabled) {
+      return dataset.questions;
+    }
+
+    const random = createSeededRandom(shuffleSeed);
+
+    return shuffleArray(dataset.questions, random).map((question) => ({
+      ...question,
+      options: shuffleArray(question.options, random),
+    }));
+  }, [dataset.questions, shuffleEnabled, shuffleSeed]);
+
   const results = useMemo(() => {
-    return dataset.questions.map((question) => {
+    return displayedQuestions.map((question) => {
       const userAnswers = answers[question.id] || [];
       return {
         question,
@@ -30,7 +50,7 @@ export default function QuizScreen({ mode, onBack }: Props) {
         isCorrect: arraysEqualAsSets(userAnswers, question.correctAnswers),
       };
     });
-  }, [answers, dataset.questions]);
+  }, [answers, displayedQuestions]);
 
   const score = useMemo(() => {
     return results.reduce((sum, result) => sum + Number(result.isCorrect), 0);
@@ -64,6 +84,7 @@ export default function QuizScreen({ mode, onBack }: Props) {
   function restart() {
     setAnswers({});
     setCheckedQuestions({});
+    setShuffleSeed(getRandomSeed());
     setFinished(false);
   }
 
@@ -112,8 +133,24 @@ export default function QuizScreen({ mode, onBack }: Props) {
           Späť
         </button>
 
-        <div className="rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white dark:bg-slate-100 dark:text-slate-900">
-          Odpovedané {answeredCount} z {dataset.questions.length}
+        <div className="flex flex-wrap items-center justify-end gap-3">
+          <label className="flex cursor-pointer items-center gap-3 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">
+            <span>Premiešať otázky a odpovede</span>
+            <span className="relative inline-flex h-6 w-11 shrink-0 items-center">
+              <input
+                type="checkbox"
+                checked={shuffleEnabled}
+                onChange={(event) => setShuffleEnabled(event.target.checked)}
+                className="peer sr-only"
+              />
+              <span className="absolute inset-0 rounded-full bg-slate-300 transition peer-checked:bg-slate-900 dark:bg-slate-700 dark:peer-checked:bg-slate-100" />
+              <span className="absolute left-1 h-4 w-4 rounded-full bg-white transition peer-checked:translate-x-5 dark:bg-slate-950" />
+            </span>
+          </label>
+
+          <div className="rounded-full bg-slate-900 px-4 py-2 text-sm font-medium text-white dark:bg-slate-100 dark:text-slate-900">
+            Odpovedané {answeredCount} z {dataset.questions.length}
+          </div>
         </div>
       </div>
 
@@ -262,7 +299,7 @@ export default function QuizScreen({ mode, onBack }: Props) {
             onClick={() =>
               setCheckedQuestions(
                 Object.fromEntries(
-                  dataset.questions.map((question) => [question.id, true]),
+                  displayedQuestions.map((question) => [question.id, true]),
                 ),
               )
             }

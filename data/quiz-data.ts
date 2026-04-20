@@ -487,6 +487,284 @@ export const quizData: QuizData = {
   extra: {
     title: "Možné otázky ohľadom obsahu prednášky",
     description: "",
-    questions: [],
+    questions: [
+      {
+        id: 1,
+        type: "single",
+        text: "Čo podľa Minskyho (1967) predstavuje umelá inteligencia?",
+        options: [
+          { id: "a", text: "Systém na spracovanie dát" },
+          {
+            id: "b",
+            text: "Veda o vytváraní strojov, ktoré sa správajú inteligentne",
+          },
+          { id: "c", text: "Programovanie neurónových sietí" },
+          { id: "d", text: "Spracovanie prirodzeného jazyka" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Minsky definoval UI ako vedu o vytváraní strojov, ktoré vykazujú inteligentné správanie.",
+      },
+      {
+        id: 2,
+        type: "single",
+        text: "Ktorý prístup je dnes považovaný za hlavný v UI?",
+        options: [
+          { id: "a", text: "Myslieť ako človek" },
+          { id: "b", text: "Konať ako človek" },
+          { id: "c", text: "Myslieť rozumne" },
+          { id: "d", text: "Konať rozumne (racionálny agent)" },
+        ],
+        correctAnswers: ["d"],
+        explanation:
+          "Hlavný moderný prístup v UI je koncept racionálneho agenta.",
+      },
+      {
+        id: 3,
+        type: "single",
+        text: "Čo NIE JE súčasťou Turingovho testu?",
+        options: [
+          { id: "a", text: "Spracovanie prirodzeného jazyka" },
+          { id: "b", text: "Učenie sa" },
+          { id: "c", text: "Grafické rozhranie" },
+          { id: "d", text: "Reprezentácia znalostí" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "Turingov test nevyžaduje grafické rozhranie, ale schopnosti ako NLP či učenie.",
+      },
+      {
+        id: 4,
+        type: "single",
+        text: "Čo robí racionálny agent?",
+        options: [
+          { id: "a", text: "Vyberá náhodné akcie" },
+          { id: "b", text: "Kopíruje správanie človeka" },
+          { id: "c", text: "Vyberá akciu s najvyšším úžitkom" },
+          { id: "d", text: "Vždy minimalizuje chybu" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "Racionálny agent volí akciu, ktorá maximalizuje očakávaný úžitok.",
+      },
+      {
+        id: 5,
+        type: "single",
+        text: "Čo znamená tokenizácia?",
+        options: [
+          { id: "a", text: "Preklad textu" },
+          { id: "b", text: "Rozdelenie textu na menšie časti" },
+          { id: "c", text: "Odstránenie chýb" },
+          { id: "d", text: "Kompresia dát" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Tokenizácia je proces rozdelenia textu na tokeny (napr. slová alebo vety).",
+      },
+      {
+        id: 6,
+        type: "single",
+        text: "Čo sú stopwords?",
+        options: [
+          { id: "a", text: "Dôležité odborné slová" },
+          { id: "b", text: "Slová bez významu (napr. spojky)" },
+          { id: "c", text: "Najdlhšie slová v texte" },
+          { id: "d", text: "Slová s chybami" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Stopwords sú časté slová bez významnej informačnej hodnoty.",
+      },
+      {
+        id: 7,
+        type: "single",
+        text: "Koľko komponentov má reprezentácia problému?",
+        options: [
+          { id: "a", text: "3" },
+          { id: "b", text: "4" },
+          { id: "c", text: "5" },
+          { id: "d", text: "6" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "Reprezentácia problému obsahuje 5 komponentov (stav, operátory, priestor, cieľ, cena).",
+      },
+      {
+        id: 8,
+        type: "single",
+        text: "Čo znamená úplnosť algoritmu?",
+        options: [
+          { id: "a", text: "Je najrýchlejší" },
+          { id: "b", text: "Nájde riešenie, ak existuje" },
+          { id: "c", text: "Má najmenšiu pamäť" },
+          { id: "d", text: "Je deterministický" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Úplnosť znamená, že algoritmus nájde riešenie, ak existuje.",
+      },
+      {
+        id: 9,
+        type: "single",
+        text: "Čo robí algoritmus MinMax?",
+        options: [
+          { id: "a", text: "Náhodne vyberá ťahy" },
+          { id: "b", text: "Minimalizuje čas" },
+          { id: "c", text: "Predpokladá najhorší ťah súpera" },
+          { id: "d", text: "Ignoruje súpera" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "MinMax predpokladá, že súper vždy hrá optimálne proti nám.",
+      },
+      {
+        id: 10,
+        type: "single",
+        text: "Čo robí alfa-beta pruning?",
+        options: [
+          { id: "a", text: "Zvyšuje presnosť" },
+          { id: "b", text: "Odstraňuje zbytočné vetvy stromu" },
+          { id: "c", text: "Mení výsledok algoritmu" },
+          { id: "d", text: "Náhodne skracuje výpočty" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Alfa-beta pruning zrýchľuje MinMax odstránením vetiev, ktoré neovplyvnia výsledok.",
+      },
+      {
+        id: 11,
+        type: "single",
+        text: "Čo znamená heuristika h(u)?",
+        options: [
+          { id: "a", text: "Skutočná cena cesty" },
+          { id: "b", text: "Odhad ceny do cieľa" },
+          { id: "c", text: "Maximálna cena" },
+          { id: "d", text: "Náhodná hodnota" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Heuristika odhaduje cenu najlacnejšej cesty do cieľa.",
+      },
+      {
+        id: 12,
+        type: "single",
+        text: "Kedy je algoritmus A* optimálny?",
+        options: [
+          { id: "a", text: "Vždy" },
+          { id: "b", text: "Nikdy" },
+          { id: "c", text: "Ak heuristika neprecení skutočnú cenu" },
+          { id: "d", text: "Ak g(u) = 0" },
+        ],
+        correctAnswers: ["c"],
+        explanation: "A* je optimálny, ak heuristika je prípustná (neprecení).",
+      },
+      {
+        id: 13,
+        type: "single",
+        text: "Čo je expertný systém?",
+        options: [
+          { id: "a", text: "Databáza" },
+          { id: "b", text: "Program simulujúci experta" },
+          { id: "c", text: "Neurónová sieť" },
+          { id: "d", text: "Operačný systém" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Expertné systémy simulujú rozhodovanie odborníka pomocou znalostí.",
+      },
+      {
+        id: 14,
+        type: "single",
+        text: "Čo je deklaratívna znalosť?",
+        options: [
+          { id: "a", text: "Ako niečo urobiť" },
+          { id: "b", text: "Fakty o svete" },
+          { id: "c", text: "Programovanie" },
+          { id: "d", text: "Náhodné údaje" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Deklaratívne znalosti opisujú fakty (čo je pravda).",
+      },
+      {
+        id: 15,
+        type: "single",
+        text: "Čo je cieľom machine learningu?",
+        options: [
+          { id: "a", text: "Zvýšiť výkon systému na základe skúseností" },
+          { id: "b", text: "Nahradiť programovanie" },
+          { id: "c", text: "Znížiť pamäť" },
+          { id: "d", text: "Zvýšiť výkon CPU" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Machine learning umožňuje systémom zlepšovať sa na základe dát a skúseností.",
+      },
+      {
+        id: 16,
+        type: "single",
+        text: "Na čom je založený Naivný Bayes?",
+        options: [
+          { id: "a", text: "Na neurónových sieťach" },
+          { id: "b", text: "Na pravdepodobnosti" },
+          { id: "c", text: "Na genetike" },
+          { id: "d", text: "Na grafoch" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Naivný Bayes využíva Bayesovu vetu a pravdepodobnosť.",
+      },
+      {
+        id: 17,
+        type: "single",
+        text: "Aký je hlavný predpoklad Naivného Bayesa?",
+        options: [
+          { id: "a", text: "Dáta sú lineárne" },
+          { id: "b", text: "Atribúty sú nezávislé" },
+          { id: "c", text: "Dáta sú malé" },
+          { id: "d", text: "Model je deterministický" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Model predpokladá nezávislosť atribútov.",
+      },
+      {
+        id: 18,
+        type: "single",
+        text: "Čo znamená reinforcement learning?",
+        options: [
+          { id: "a", text: "Učenie bez dát" },
+          { id: "b", text: "Učenie pomocou odmien a trestov" },
+          { id: "c", text: "Učenie z textu" },
+          { id: "d", text: "Učenie z obrázkov" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "RL sa učí na základe odmien a trestov za akcie.",
+      },
+      {
+        id: 19,
+        type: "single",
+        text: "Čo robí Q-learning?",
+        options: [
+          { id: "a", text: "Klasifikuje text" },
+          { id: "b", text: "Hľadá optimálne akcie pomocou odmien" },
+          { id: "c", text: "Optimalizuje databázy" },
+          { id: "d", text: "Kompresuje dáta" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Q-learning učí agenta, ktoré akcie vedú k najlepšiemu výsledku.",
+      },
+      {
+        id: 20,
+        type: "single",
+        text: "Čo je rozpoznávanie vzorov?",
+        options: [
+          { id: "a", text: "Ukladanie dát" },
+          { id: "b", text: "Triedenie objektov do tried" },
+          { id: "c", text: "Kompresia obrázkov" },
+          { id: "d", text: "Šifrovanie" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Rozpoznávanie obrazov je proces identifikácie a klasifikácie objektu do vopred stanovených tried na základe ich charakteristík.",
+      },
+    ],
   },
 };
