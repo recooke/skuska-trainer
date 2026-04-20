@@ -765,6 +765,1035 @@ export const quizData: QuizData = {
         explanation:
           "Rozpoznávanie obrazov je proces identifikácie a klasifikácie objektu do vopred stanovených tried na základe ich charakteristík.",
       },
+      {
+        id: 21,
+        type: "single",
+        text: "Čo robil prvý EchoBot z cvičenia?",
+        options: [
+          { id: "a", text: "Prekladal text do iného jazyka" },
+          { id: "b", text: "Opakoval používateľovu správu vo svojej odpovedi" },
+          { id: "c", text: "Trénoval neurónovú sieť" },
+          { id: "d", text: "Vyhľadával najkratšiu cestu v grafe" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "EchoBot bol prvá jednoduchá konverzačná aplikácia: po prijatí správy vrátil odpoveď typu „I can hear you! You said: ...“.",
+      },
+      {
+        id: 22,
+        type: "single",
+        text: "Akú úlohu mala funkcia chatbot_reply(message, state) v našom chatbote?",
+        options: [
+          { id: "a", text: "Vykresľovala HTML rozhranie notebooku" },
+          {
+            id: "b",
+            text: "Na základe správy a stavu vytvorila odpoveď chatbota",
+          },
+          { id: "c", text: "Sťahovala dáta z internetu" },
+          { id: "d", text: "Automaticky opravovala syntax Pythonu" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Rozhranie zavolalo chatbot_reply(message, state) pri odoslaní správy a výsledný text zobrazilo v histórii konverzácie.",
+      },
+      {
+        id: 23,
+        type: "single",
+        text: "Čo sa malo stať, keď používateľ napísal správu „bye“?",
+        options: [
+          {
+            id: "a",
+            text: "Chatbot mal odpovedať „Goodbye!“ a ukončiť konverzáciu",
+          },
+          { id: "b", text: "Chatbot mal vymazať celý notebook" },
+          { id: "c", text: "Chatbot mal zopakovať slovo „bye“ donekonečna" },
+          { id: "d", text: "Chatbot mal vybrať novú tému zo zásobníka" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "V cvičení bola správa „bye“ špeciálny príkaz: chatbot odpovedal „Goodbye!“ a vstup sa deaktivoval.",
+      },
+      {
+        id: 24,
+        type: "single",
+        text: "Prečo sme pri slovníkovom chatbote normalizovali vstup pomocou lower().strip()?",
+        options: [
+          { id: "a", text: "Aby sa správa zmenila na číslo" },
+          {
+            id: "b",
+            text: "Aby presné porovnávanie menej záviselo od veľkých písmen a okrajových medzier",
+          },
+          { id: "c", text: "Aby sa odpovede zoradili abecedne" },
+          { id: "d", text: "Aby sa automaticky našli synonymá" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "lower() zmení text na malé písmená a strip() odstráni medzery na začiatku/konci, takže slovníkový lookup je spoľahlivejší.",
+      },
+      {
+        id: 25,
+        type: "single",
+        text: "Aká bola hlavná nevýhoda chatbota, ktorý používal iba slovník responses s presnými vetami ako kľúčmi?",
+        options: [
+          {
+            id: "a",
+            text: "Dokázal odpovedať iba na presne definované formulácie",
+          },
+          { id: "b", text: "Nikdy nemohol byť testovaný" },
+          { id: "c", text: "Vyžadoval grafickú kartu" },
+          { id: "d", text: "Nevedel ukladať Python dictionary" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Ak používateľ napísal inú formuláciu alebo malý preklep, presná zhoda v slovníku sa nenašla a chatbot nerozumel.",
+      },
+      {
+        id: 26,
+        type: "single",
+        text: "Na čo slúžil zoznam no_responses?",
+        options: [
+          { id: "a", text: "Na ukladanie hesiel používateľov" },
+          {
+            id: "b",
+            text: "Na fallback odpovede, keď chatbot nenašiel známu správu alebo vzor",
+          },
+          { id: "c", text: "Na výpočet skóre používateľa" },
+          { id: "d", text: "Na vypnutie knižnice ipywidgets" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "no_responses obsahoval univerzálne reakcie typu „Tell me more!“, ktoré udržali rozhovor aj bez rozpoznanej témy.",
+      },
+      {
+        id: 27,
+        type: "single",
+        text: "Prečo sme pri známych otázkach ukladali v responses zoznam viacerých odpovedí namiesto jednej odpovede?",
+        options: [
+          {
+            id: "a",
+            text: "Aby chatbot pôsobil menej mechanicky a mohol odpovedať rôznymi vetami",
+          },
+          { id: "b", text: "Aby sa otázky automaticky preložili" },
+          { id: "c", text: "Aby sa vymazala história konverzácie" },
+          { id: "d", text: "Aby sa zmenil typ premennej message na boolean" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Viac alternatívnych odpovedí spolu s random.choice() znižuje monotónnosť konverzácie.",
+      },
+      {
+        id: 28,
+        type: "single",
+        text: "Čo robí funkcia random.choice(list) v našich chatbot príkladoch?",
+        options: [
+          { id: "a", text: "Vyberie jeden náhodný prvok zo zoznamu" },
+          { id: "b", text: "Zoradí zoznam podľa dĺžky textu" },
+          { id: "c", text: "Odstráni všetky prvky zo zoznamu" },
+          { id: "d", text: "Skontroluje pravopis vo vete" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "random.choice() sme používali na náhodný výber fallback odpovede, konkrétnej odpovede pre intent alebo témy zo zásobníka.",
+      },
+      {
+        id: 29,
+        type: "single",
+        text: "Kto vytvoril ELIZU a v ktorom období vznikla?",
+        options: [
+          { id: "a", text: "Alan Turing v roku 1950" },
+          { id: "b", text: "Joseph Weizenbaum v 60. rokoch 20. storočia" },
+          { id: "c", text: "Marvin Minsky v roku 1967" },
+          { id: "d", text: "Geoffrey Hinton v 90. rokoch 20. storočia" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "V cvičení sa uvádzalo, že ELIZA vznikla na MIT v roku 1966 a vytvoril ju Joseph Weizenbaum.",
+      },
+      {
+        id: 30,
+        type: "single",
+        text: "Na akom princípe bola založená ELIZA?",
+        options: [
+          { id: "a", text: "Na skutočnom porozumení významu viet" },
+          {
+            id: "b",
+            text: "Na pattern matching, skriptoch a preformulovaní vstupu používateľa",
+          },
+          { id: "c", text: "Na hlbokom učení s veľkým datasetom" },
+          { id: "d", text: "Na výpočte najkratšej cesty pomocou A*" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "ELIZA nepoužívala skutočné porozumenie; hľadala kľúčové slová alebo vzory a odpovedala podľa vopred pripraveného skriptu.",
+      },
+      {
+        id: 31,
+        type: "single",
+        text: "Čo znamená ELIZA efekt?",
+        options: [
+          {
+            id: "a",
+            text: "Tendencia ľudí pripisovať jednoduchému programu porozumenie alebo úmysel",
+          },
+          { id: "b", text: "Automatické zrýchlenie regulárnych výrazov" },
+          { id: "c", text: "Chyba pri importovaní knižnice random" },
+          { id: "d", text: "Schopnosť chatbota učiť sa bez pravidiel" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "ELIZA efekt opisuje, že ľudia môžu vnímať aj pravidlový program ako inteligentný alebo empatický, hoci iba aplikuje vzory.",
+      },
+      {
+        id: 32,
+        type: "single",
+        text: "Čo bol skript DOCTOR v kontexte ELIZY?",
+        options: [
+          { id: "a", text: "Skript simulujúci štýl psychoterapeuta" },
+          { id: "b", text: "Program na diagnostiku hardvéru počítača" },
+          { id: "c", text: "Dataset lekárskych obrázkov" },
+          {
+            id: "d",
+            text: "Algoritmus pre klasifikáciu pomocou Naivného Bayesa",
+          },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "DOCTOR bol najznámejší skript ELIZY; často odpovedal otázkami a vracal výpovede používateľa späť.",
+      },
+      {
+        id: 33,
+        type: "single",
+        text: "Ako fungovala verzia ELIZA s keyword matching v našom cvičení?",
+        options: [
+          {
+            id: "a",
+            text: "Rozdelila správu na slová, našla známe kľúčové slová a odpovedala podľa vybraného intentu",
+          },
+          { id: "b", text: "Preložila každé slovo do latinčiny" },
+          {
+            id: "c",
+            text: "Vždy odpovedala iba poslednou správou používateľa",
+          },
+          {
+            id: "d",
+            text: "Vytvorila rozhodovací strom z histórie konverzácie",
+          },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Prešli sme od modelu otázka → odpoveď k modelu kľúčové slovo → reakcia, kde známe slová reprezentovali intents.",
+      },
+      {
+        id: 34,
+        type: "single",
+        text: 'Na čo sme použili výraz re.findall(r"\\b\\w+\\b", msg)?',
+        options: [
+          {
+            id: "a",
+            text: "Na jednoduchú tokenizáciu správy na slová bez interpunkcie",
+          },
+          { id: "b", text: "Na náhodný výber odpovede" },
+          { id: "c", text: "Na vypnutie chatbota po každej správe" },
+          { id: "d", text: "Na uloženie HTML histórie konverzácie" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Regex \\b\\w+\\b vyberá súvislé sekvencie znakov slova, čím ignoruje medzery a interpunkciu.",
+      },
+      {
+        id: 35,
+        type: "single",
+        text: 'Prečo sme pridali „pamäť“ ako zásobník tém do state["intent_stack"]?',
+        options: [
+          {
+            id: "a",
+            text: "Aby chatbot nezahodil viacero rozpoznaných tém a mohol sa k nim neskôr vrátiť",
+          },
+          { id: "b", text: "Aby sa zakázali všetky fallback odpovede" },
+          {
+            id: "c",
+            text: "Aby sa odpovede vždy vypisovali v abecednom poradí",
+          },
+          { id: "d", text: "Aby sa správy používateľa nikdy nespracovali" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Ak používateľ spomenul viac tém naraz, intent_stack ich uchoval a chatbot ich mohol postupne spracovať.",
+      },
+      {
+        id: 36,
+        type: "single",
+        text: "Čo znamenal „random pop“ zo zásobníka tém?",
+        options: [
+          {
+            id: "a",
+            text: "Vybrať náhodný intent zo zásobníka, odstrániť ho a odpovedať podľa neho",
+          },
+          { id: "b", text: "Vymazať všetky odpovede z responses" },
+          { id: "c", text: "Vždy vybrať prvú tému bez odstránenia" },
+          { id: "d", text: "Náhodne ukončiť celý Jupyter Notebook" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Na rozdiel od klasického LIFO stacku sme vyberali náhodnú tému, potom ju odstránili zo zásobníka a použili jej odpovede.",
+      },
+      {
+        id: 37,
+        type: "single",
+        text: "Načo slúžia regulárne výrazy (regex) v konverzačnom systéme typu ELIZA: DOCTOR?",
+        options: [
+          {
+            id: "a",
+            text: "Na rozpoznávanie štruktúr viet a zachytenie častí vstupu",
+          },
+          { id: "b", text: "Na výpočet pravdepodobnosti triedy" },
+          { id: "c", text: "Na kreslenie grafického rozhrania" },
+          { id: "d", text: "Na optimalizáciu hry MinMax" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Regex umožňuje zachytiť vzory typu „I feel ...“ alebo „I want ...“ a vložiť zachytený text do odpovede.",
+      },
+      {
+        id: 38,
+        type: "single",
+        text: 'Čo zachytí regex r"i feel (.*)" vo vete „I feel happy today“?',
+        options: [
+          { id: "a", text: "Celý text „I feel happy today“ ako názov intentu" },
+          { id: "b", text: "Časť „happy today“ ako zachytenú skupinu" },
+          { id: "c", text: "Iba slovo „I“" },
+          { id: "d", text: "Nič, pretože regexy nepracujú s textom" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Skupina (.*) zachytí text po fráze „i feel“, takže ho môžeme vložiť napríklad do odpovede „Why do you feel {}?“.",
+      },
+      {
+        id: 39,
+        type: "single",
+        text: 'Prečo v zozname regex patternov záležalo na poradí a catch-all vzor r"(.*)" mal byť posledný?',
+        options: [
+          {
+            id: "a",
+            text: "Pretože prvý nájdený pattern sa použije a catch-all by inak zachytil všetko príliš skoro",
+          },
+          {
+            id: "b",
+            text: "Pretože Python vyžaduje zoradenie regexov podľa abecedy",
+          },
+          {
+            id: "c",
+            text: "Pretože random.choice() funguje iba na poslednom prvku",
+          },
+          { id: "d", text: "Pretože fallback odpoveď nesmie nikdy existovať" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          'V DOCTOR verzii sa prechádzali patterny postupne. Ak by bol r"(.*)" skôr, zachytil by každú správu a špecifické vzory by sa nepoužili.',
+      },
+      {
+        id: 40,
+        type: "single",
+        text: "Čo robilo matches.groups()[0] v príklade s regexom?",
+        options: [
+          { id: "a", text: "Vrátilo prvú zachytenú skupinu z nájdeného vzoru" },
+          { id: "b", text: "Zmazalo prvý riadok notebooku" },
+          { id: "c", text: "Vybralo prvú odpoveď bez náhody" },
+          { id: "d", text: "Skontrolovalo, či je používateľ prihlásený" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "matches.groups() obsahuje zachytené časti regexu v zátvorkách; index [0] berie prvú z nich.",
+      },
+      {
+        id: 41,
+        type: "single",
+        text: "Čo je stále obmedzením implementácie ELIZY z knižnice NLTK podľa cvičenia?",
+        options: [
+          {
+            id: "a",
+            text: "Stále ide o pravidlový systém bez skutočného porozumenia významu viet",
+          },
+          { id: "b", text: "Nedá sa spustiť v Pythone" },
+          { id: "c", text: "Používa výhradne neurónové siete" },
+          { id: "d", text: "Vie odpovedať iba na matematické rovnice" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "NLTK verzia je dobrý referenčný príklad, ale stále reaguje podľa pravidiel a môže zlyhávať pri nečakaných formuláciách.",
+      },
+      {
+        id: 42,
+        type: "single",
+        text: "Čo je hlavným cieľom NLP?",
+        options: [
+          { id: "a", text: "Zrýchliť výpočty počítača" },
+          { id: "b", text: "Umožniť počítačom porozumieť ľudskému jazyku" },
+          { id: "c", text: "Zlepšiť grafiku aplikácií" },
+          { id: "d", text: "Optimalizovať databázy" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "NLP sa snaží umožniť počítačom porozumieť ľudskému jazyku podobne ako ľudia.",
+      },
+      {
+        id: 43,
+        type: "single",
+        text: "Ktorá z nasledujúcich NIE JE súčasťou NLP pipeline?",
+        options: [
+          { id: "a", text: "Zber dát" },
+          { id: "b", text: "Čistenie textu" },
+          { id: "c", text: "Renderovanie grafiky" },
+          { id: "d", text: "Trénovanie modelov" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "NLP pipeline obsahuje spracovanie textu a modelovanie, nie grafiku.",
+      },
+      {
+        id: 44,
+        type: "single",
+        text: "Prečo je potrebné transformovať text na číselné vektory?",
+        options: [
+          { id: "a", text: "Kvôli vizualizácii" },
+          { id: "b", text: "Lebo ML modely nevedia pracovať s textom priamo" },
+          { id: "c", text: "Aby bol text kratší" },
+          { id: "d", text: "Kvôli uloženiu do databázy" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Modely strojového učenia pracujú s číslami, nie priamo s textom.",
+      },
+      {
+        id: 45,
+        type: "single",
+        text: "Čo je tokenizácia?",
+        options: [
+          { id: "a", text: "Preklad textu" },
+          { id: "b", text: "Rozdelenie textu na menšie časti" },
+          { id: "c", text: "Odstránenie chýb" },
+          { id: "d", text: "Šifrovanie textu" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Tokenizácia je proces segmentácie textu na tokeny.",
+      },
+      {
+        id: 46,
+        type: "single",
+        text: "Čo sa priraďuje každému tokenu pri tokenizácii?",
+        options: [
+          { id: "a", text: "Farba" },
+          { id: "b", text: "Číselný identifikátor" },
+          { id: "c", text: "Dĺžka slova" },
+          { id: "d", text: "Typ vety" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Každý token dostane ID, ktoré používa model.",
+      },
+      {
+        id: 47,
+        type: "single",
+        text: "Aký je problém tokenizácie slov?",
+        options: [
+          { id: "a", text: "Text je príliš krátky" },
+          { id: "b", text: "Veľký slovník a neznáme slová (OOV)" },
+          { id: "c", text: "Nedostatok pamäte" },
+          { id: "d", text: "Text je príliš jednoduchý" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Tokenizácia slov má problém s veľkým slovníkom a neznámymi slovami.",
+      },
+      {
+        id: 48,
+        type: "single",
+        text: "Aká je výhoda znakovej tokenizácie?",
+        options: [
+          { id: "a", text: "Je rýchlejšia" },
+          { id: "b", text: "Dokáže spracovať aj neznáme slová" },
+          { id: "c", text: "Používa menej pamäte" },
+          { id: "d", text: "Má menší počet tokenov" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Znaková tokenizácia umožňuje spracovať aj neznáme slová.",
+      },
+      {
+        id: 49,
+        type: "single",
+        text: "Čo je subword tokenizácia?",
+        options: [
+          { id: "a", text: "Rozdelenie textu na vety" },
+          { id: "b", text: "Hybrid medzi znakmi a slovami" },
+          { id: "c", text: "Šifrovanie textu" },
+          { id: "d", text: "Odstránenie stopwords" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Subword tokenizácia kombinuje znaky a slová.",
+      },
+      {
+        id: 50,
+        type: "single",
+        text: "Prečo nestačí použiť split() na tokenizáciu?",
+        options: [
+          { id: "a", text: "Je príliš pomalá" },
+          { id: "b", text: "Neodstraňuje interpunkciu správne" },
+          { id: "c", text: "Nepodporuje Unicode" },
+          { id: "d", text: "Je zastaraná" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Split() rozdeľuje podľa medzier, takže interpunkcia zostáva pri slovách.",
+      },
+      {
+        id: 51,
+        type: "single",
+        text: "Čo je výstupom jazykového modelu (napr. Transformer)?",
+        options: [
+          { id: "a", text: "Preložený text" },
+          { id: "b", text: "Pravdepodobnosť ďalšieho tokenu" },
+          { id: "c", text: "Grafické znázornenie" },
+          { id: "d", text: "Databáza slov" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Model predikuje pravdepodobnosti ďalších tokenov.",
+      },
+      {
+        id: 52,
+        type: "single",
+        text: "Na čo sa dá zredukovať veľa úloh v AI?",
+        options: [
+          { id: "a", text: "Na klasifikáciu dát" },
+          { id: "b", text: "Na systematické prehľadávanie stavov" },
+          { id: "c", text: "Na spracovanie textu" },
+          { id: "d", text: "Na optimalizáciu pamäte" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Mnohé AI úlohy sa dajú chápať ako prehľadávanie stavového priestoru.",
+      },
+      {
+        id: 53,
+        type: "single",
+        text: "Čo predstavuje začiatočný stav?",
+        options: [
+          { id: "a", text: "Konečný výsledok" },
+          { id: "b", text: "Stav, v ktorom sa agent nachádza na začiatku" },
+          { id: "c", text: "Najlepší možný stav" },
+          { id: "d", text: "Náhodný stav" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Začiatočný stav je miesto, kde agent začína riešenie problému.",
+      },
+      {
+        id: 54,
+        type: "single",
+        text: "Čo sú operátory v probléme?",
+        options: [
+          { id: "a", text: "Premenné v programe" },
+          { id: "b", text: "Akcie, ktoré menia stav" },
+          { id: "c", text: "Výsledky algoritmu" },
+          { id: "d", text: "Pamäťové bloky" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Operátory definujú prechody medzi stavmi.",
+      },
+      {
+        id: 55,
+        type: "single",
+        text: "Čo je stavový priestor?",
+        options: [
+          { id: "a", text: "Množina všetkých možných riešení" },
+          { id: "b", text: "Množina všetkých dosiahnuteľných stavov" },
+          { id: "c", text: "Pamäť algoritmu" },
+          { id: "d", text: "Grafické rozhranie" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Stavový priestor obsahuje všetky stavy, do ktorých sa môžeme dostať.",
+      },
+      {
+        id: 56,
+        type: "single",
+        text: "Čo robí cieľový test?",
+        options: [
+          { id: "a", text: "Určuje rýchlosť algoritmu" },
+          { id: "b", text: "Overuje, či bol dosiahnutý cieľ" },
+          { id: "c", text: "Vyberá náhodný stav" },
+          { id: "d", text: "Mení operátory" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Cieľový test zisťuje, či sme dosiahli požadovaný cieľ.",
+      },
+      {
+        id: 57,
+        type: "single",
+        text: "Aký je hlavný cieľ vyhľadávacieho algoritmu?",
+        options: [
+          { id: "a", text: "Minimalizovať pamäť" },
+          { id: "b", text: "Nájsť cestu zo začiatočného stavu do cieľa" },
+          { id: "c", text: "Zrýchliť CPU" },
+          { id: "d", text: "Vykresliť graf" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Vyhľadávací algoritmus hľadá cestu od začiatku k cieľu.",
+      },
+      {
+        id: 58,
+        type: "single",
+        text: "Čo sa snaží optimalizovať vyhľadávací algoritmus?",
+        options: [
+          { id: "a", text: "Len rýchlosť" },
+          { id: "b", text: "Len cenu" },
+          { id: "c", text: "Rýchlosť, cenu a počet spracovaných stavov" },
+          { id: "d", text: "Grafické zobrazenie" },
+        ],
+        correctAnswers: ["c"],
+        explanation: "Algoritmy sa snažia byť rýchle, lacné a efektívne.",
+      },
+      {
+        id: 59,
+        type: "single",
+        text: "Aký je rozdiel medzi neinformovaným a informovaným hľadaním?",
+        options: [
+          { id: "a", text: "Žiadny rozdiel" },
+          { id: "b", text: "Informované používa heuristiky" },
+          { id: "c", text: "Neinformované je rýchlejšie" },
+          { id: "d", text: "Informované nepoužíva dáta" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Informované hľadanie využíva heuristické informácie.",
+      },
+      {
+        id: 60,
+        type: "single",
+        text: "Čo predstavuje A* algoritmus?",
+        options: [
+          { id: "a", text: "Náhodné hľadanie" },
+          { id: "b", text: "Heuristické (informované) hľadanie" },
+          { id: "c", text: "Triedenie dát" },
+          { id: "d", text: "Šifrovanie" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "A* je informovaný algoritmus využívajúci heuristiky.",
+      },
+      {
+        id: 61,
+        type: "single",
+        text: "Prečo majú rôzne typy terénu rôznu cenu?",
+        options: [
+          { id: "a", text: "Kvôli grafike" },
+          { id: "b", text: "Aby algoritmus vedel vybrať najlepšiu cestu" },
+          { id: "c", text: "Pre náhodnosť" },
+          { id: "d", text: "Nemá to význam" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Cena určuje, ktorá cesta je výhodnejšia.",
+      },
+      {
+        id: 62,
+        type: "single",
+        text: "Aký charakter majú výstupy generatívnej umelej inteligencie?",
+        options: [
+          { id: "a", text: "Deterministický" },
+          { id: "b", text: "Pravdepodobnostný" },
+          { id: "c", text: "Lineárny" },
+          { id: "d", text: "Binárny" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Generatívna AI produkuje výstupy na základe pravdepodobností.",
+      },
+      {
+        id: 63,
+        type: "single",
+        text: "Čo je hlavný problém generatívnej AI z pohľadu znalostných systémov?",
+        options: [
+          { id: "a", text: "Je príliš pomalá" },
+          { id: "b", text: "Neposkytuje logickú stopu odvodzovania" },
+          { id: "c", text: "Nepodporuje text" },
+          { id: "d", text: "Je drahá" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Generatívna AI často nevie vysvetliť, ako dospela k výsledku.",
+      },
+      {
+        id: 64,
+        type: "single",
+        text: "Čo sú deklaratívne znalosti?",
+        options: [
+          { id: "a", text: "Postupy riešenia problému" },
+          { id: "b", text: "Fakty o svete" },
+          { id: "c", text: "Algoritmy" },
+          { id: "d", text: "Grafické dáta" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Deklaratívne znalosti popisujú, čo platí.",
+      },
+      {
+        id: 65,
+        type: "single",
+        text: "Čo sú procedurálne znalosti?",
+        options: [
+          { id: "a", text: "Fakty o objektoch" },
+          { id: "b", text: "Opis stavu sveta" },
+          { id: "c", text: "Postupy riešenia (napr. IF–THEN)" },
+          { id: "d", text: "Dáta v databáze" },
+        ],
+        correctAnswers: ["c"],
+        explanation: "Procedurálne znalosti opisujú, ako riešiť problém.",
+      },
+      {
+        id: 66,
+        type: "single",
+        text: "Aký tvar majú pravidlá v znalostných systémoch?",
+        options: [
+          { id: "a", text: "FOR–WHILE" },
+          { id: "b", text: "IF–THEN" },
+          { id: "c", text: "TRY–CATCH" },
+          { id: "d", text: "INPUT–OUTPUT" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Pravidlá sú zapisované vo forme IF–THEN.",
+      },
+      {
+        id: 67,
+        type: "single",
+        text: "Čo je dopredné zreťazenie?",
+        options: [
+          { id: "a", text: "Od cieľa k faktom" },
+          { id: "b", text: "Od faktov k novým faktom" },
+          { id: "c", text: "Náhodné usudzovanie" },
+          { id: "d", text: "Optimalizácia pamäte" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Dopredné zreťazenie je riadené údajmi.",
+      },
+      {
+        id: 68,
+        type: "single",
+        text: "Čo je spätné zreťazenie?",
+        options: [
+          { id: "a", text: "Od faktov k cieľu" },
+          { id: "b", text: "Od cieľa k podmienkam" },
+          { id: "c", text: "Bez pravidiel" },
+          { id: "d", text: "Lineárne spracovanie" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Spätné zreťazenie začína cieľom a hľadá podmienky.",
+      },
+      {
+        id: 69,
+        type: "single",
+        text: "Aký je problém implementácie pravidiel priamo v kóde?",
+        options: [
+          { id: "a", text: "Je príliš rýchla" },
+          { id: "b", text: "Je neprehľadná a ťažko rozšíriteľná" },
+          { id: "c", text: "Nepodporuje text" },
+          { id: "d", text: "Je bezpečná" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Pri väčších systémoch sa kód stáva neprehľadný.",
+      },
+      {
+        id: 70,
+        type: "single",
+        text: "Na čom je založené logické programovanie?",
+        options: [
+          { id: "a", text: "Na grafike" },
+          { id: "b", text: "Na logike prvého rádu" },
+          { id: "c", text: "Na šifrovaní" },
+          { id: "d", text: "Na databázach" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Logické programovanie využíva logiku prvého rádu.",
+      },
+      {
+        id: 71,
+        type: "single",
+        text: "Čo je fakt v znalostnom systéme?",
+        options: [
+          { id: "a", text: "Algoritmus" },
+          { id: "b", text: "Elementárne tvrdenie považované za pravdivé" },
+          { id: "c", text: "Cyklus" },
+          { id: "d", text: "Graf" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Fakt je základná pravdivá informácia o svete.",
+      },
+      {
+        id: 72,
+        type: "single",
+        text: "Prečo musí AI vedieť rozlíšiť, čo sa nachádza na obrázku?",
+        options: [
+          { id: "a", text: "Aby vedela zrýchliť výpočty" },
+          { id: "b", text: "Aby vedela generovať obrazy alebo video" },
+          { id: "c", text: "Aby znížila pamäť" },
+          { id: "d", text: "Aby vedela ukladať dáta" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Model musí najskôr pochopiť obsah obrazu, aby ho vedel generovať.",
+      },
+      {
+        id: 73,
+        type: "single",
+        text: "Čo sa AI učí zachytávať v obraze?",
+        options: [
+          { id: "a", text: "Len farby" },
+          { id: "b", text: "Tvary, objekty, textúry a vzťahy" },
+          { id: "c", text: "Len text" },
+          { id: "d", text: "Len veľkosť obrázka" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "AI zachytáva rôzne vizuálne vzory a vzťahy medzi objektmi.",
+      },
+      {
+        id: 74,
+        type: "single",
+        text: "Ako sa v minulosti získavali príznaky z obrázkov?",
+        options: [
+          { id: "a", text: "Automaticky neurónovou sieťou" },
+          { id: "b", text: "Ručne navrhnuté človekom" },
+          { id: "c", text: "Náhodne" },
+          { id: "d", text: "Pomocou databázy" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Pred nástupom deep learningu sa príznaky extrahovali ručne.",
+      },
+      {
+        id: 75,
+        type: "single",
+        text: "Aká bola nevýhoda ručnej extrakcie príznakov?",
+        options: [
+          { id: "a", text: "Bola príliš rýchla" },
+          { id: "b", text: "Závisela od návrhu človeka" },
+          { id: "c", text: "Nepoužívala dáta" },
+          { id: "d", text: "Bola automatická" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Výsledok závisel od schopností človeka navrhnúť príznaky.",
+      },
+      {
+        id: 76,
+        type: "single",
+        text: "Čo priniesol prelom ImageNet?",
+        options: [
+          { id: "a", text: "Rýchlejšie CPU" },
+          { id: "b", text: "Veľké označené datasety obrázkov" },
+          { id: "c", text: "Nový programovací jazyk" },
+          { id: "d", text: "Menšie modely" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "ImageNet umožnil trénovať modely na veľkých datasetoch.",
+      },
+      {
+        id: 77,
+        type: "single",
+        text: "Koľko približne obrázkov obsahoval ImageNet dataset?",
+        options: [
+          { id: "a", text: "10 000" },
+          { id: "b", text: "100 000" },
+          { id: "c", text: "1,3 milióna" },
+          { id: "d", text: "10 miliónov" },
+        ],
+        correctAnswers: ["c"],
+        explanation: "Dataset obsahoval približne 1,3 milióna obrázkov.",
+      },
+      {
+        id: 78,
+        type: "single",
+        text: "Čo je AlexNet?",
+        options: [
+          { id: "a", text: "Databáza obrázkov" },
+          { id: "b", text: "Konvolučná neurónová sieť (CNN)" },
+          { id: "c", text: "Algoritmus triedenia" },
+          { id: "d", text: "Programovací jazyk" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "AlexNet je CNN model, ktorý vyhral ImageNet súťaž.",
+      },
+      {
+        id: 79,
+        type: "single",
+        text: "Čo bolo hlavnou zmenou pri nástupe CNN?",
+        options: [
+          { id: "a", text: "Príznaky sa navrhujú ručne" },
+          { id: "b", text: "Príznaky sa učia automaticky z dát" },
+          { id: "c", text: "Modely nepoužívajú dáta" },
+          { id: "d", text: "Používajú sa len texty" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "CNN sa učia príznaky automaticky bez zásahu človeka.",
+      },
+      {
+        id: 80,
+        type: "single",
+        text: "Ako sa príznaky učia v CNN?",
+        options: [
+          { id: "a", text: "Náhodne" },
+          { id: "b", text: "Po vrstvách od jednoduchých po komplexné" },
+          { id: "c", text: "Len raz" },
+          { id: "d", text: "Bez dát" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Najprv sa učia hrany, potom zložitejšie objekty.",
+      },
+      {
+        id: 81,
+        type: "single",
+        text: "Čo ukazuje jednoduchá klasifikácia obrázka?",
+        options: [
+          { id: "a", text: "AI vždy robí chyby" },
+          { id: "b", text: "AI vie rozpoznať aj zjednodušené vzory" },
+          { id: "c", text: "AI nerozumie obrázkom" },
+          { id: "d", text: "AI nevie pracovať s pixelmi" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Model dokáže rozpoznať aj jednoduché alebo šumové reprezentácie.",
+      },
+      {
+        id: 82,
+        type: "single",
+        text: "Čo je hlavným cieľom strojového učenia?",
+        options: [
+          { id: "a", text: "Zvýšiť výkon procesora" },
+          { id: "b", text: "Umožniť systému učiť sa zo skúseností" },
+          { id: "c", text: "Zmenšiť databázu" },
+          { id: "d", text: "Zlepšiť grafiku" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Machine learning umožňuje systémom zlepšovať výkon na základe dát.",
+      },
+      {
+        id: 83,
+        type: "single",
+        text: "Čo znamená pojem dataset?",
+        options: [
+          { id: "a", text: "Programovací jazyk" },
+          { id: "b", text: "Množina dát použitá na učenie" },
+          { id: "c", text: "Algoritmus" },
+          { id: "d", text: "Pamäť počítača" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Dataset je súbor dát, na ktorých sa model učí.",
+      },
+      {
+        id: 84,
+        type: "single",
+        text: "Čo je tréningová množina?",
+        options: [
+          { id: "a", text: "Dáta na testovanie modelu" },
+          { id: "b", text: "Dáta, na ktorých sa model učí" },
+          { id: "c", text: "Výsledky modelu" },
+          { id: "d", text: "Parametre modelu" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Model sa trénuje na tréningovej množine.",
+      },
+      {
+        id: 85,
+        type: "single",
+        text: "Na čo slúži testovacia množina?",
+        options: [
+          { id: "a", text: "Na učenie modelu" },
+          { id: "b", text: "Na vyhodnotenie modelu" },
+          { id: "c", text: "Na zmenu dát" },
+          { id: "d", text: "Na optimalizáciu CPU" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Testovacia množina slúži na overenie kvality modelu.",
+      },
+      {
+        id: 86,
+        type: "single",
+        text: "Čo je model v strojovom učení?",
+        options: [
+          { id: "a", text: "Databáza" },
+          { id: "b", text: "Matematická reprezentácia naučených vzťahov" },
+          { id: "c", text: "Programovací jazyk" },
+          { id: "d", text: "Graf" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Model reprezentuje vzťahy medzi vstupmi a výstupmi.",
+      },
+      {
+        id: 87,
+        type: "single",
+        text: "Čo je overfitting (preučenie)?",
+        options: [
+          { id: "a", text: "Model je príliš jednoduchý" },
+          {
+            id: "b",
+            text: "Model si zapamätá tréningové dáta a zle generalizuje",
+          },
+          { id: "c", text: "Model je rýchly" },
+          { id: "d", text: "Model nemá dáta" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Preučenie znamená, že model nefunguje dobre na nových dátach.",
+      },
+      {
+        id: 88,
+        type: "single",
+        text: "Čo je underfitting?",
+        options: [
+          { id: "a", text: "Model sa učí príliš veľa" },
+          { id: "b", text: "Model je príliš jednoduchý a nezachytí vzťahy" },
+          { id: "c", text: "Model je optimálny" },
+          { id: "d", text: "Model má veľa dát" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Model nedokáže zachytiť komplexitu dát.",
+      },
+      {
+        id: 89,
+        type: "single",
+        text: "Čo vyjadruje accuracy?",
+        options: [
+          { id: "a", text: "Rýchlosť modelu" },
+          { id: "b", text: "Podiel správnych predikcií" },
+          { id: "c", text: "Počet dát" },
+          { id: "d", text: "Veľkosť modelu" },
+        ],
+        correctAnswers: ["b"],
+        explanation: "Accuracy = správne predikcie / všetky predikcie.",
+      },
+      {
+        id: 90,
+        type: "single",
+        text: "Prečo nestačí sledovať len accuracy?",
+        options: [
+          { id: "a", text: "Je príliš presná" },
+          { id: "b", text: "Nezohľadňuje napr. nevyvážené dáta" },
+          { id: "c", text: "Je pomalá" },
+          { id: "d", text: "Nepoužíva sa" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Accuracy môže byť zavádzajúca pri nevyvážených datasetoch.",
+      },
+      {
+        id: 91,
+        type: "single",
+        text: "Čo znamená generalizácia modelu?",
+        options: [
+          { id: "a", text: "Model si pamätá dáta" },
+          { id: "b", text: "Model funguje dobre na nových dátach" },
+          { id: "c", text: "Model je rýchly" },
+          { id: "d", text: "Model je malý" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Generalizácia znamená schopnosť aplikovať naučené vzory na nové dáta.",
+      },
     ],
   },
 };
