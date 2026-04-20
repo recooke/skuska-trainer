@@ -97,29 +97,6 @@ export const quizData: QuizData = {
       {
         id: 5,
         type: "single",
-        text: "Aký je hlavný predpoklad Naívneho Bayesovho klasifikátora?",
-        options: [
-          {
-            id: "a",
-            text: "Predpokladá, že každá trieda má rovnakú pravdepodobnosť",
-          },
-          { id: "b", text: "Predpokladá, že všetky atribúty sú silne závislé" },
-          {
-            id: "c",
-            text: "Predpokladá, že model nepotrebuje žiadne trénovanie",
-          },
-          {
-            id: "d",
-            text: "Predpokladá, že všetky vstupné atribúty (vlastnosti) sú na sebe nezávislé",
-          },
-        ],
-        correctAnswers: ["d"],
-        explanation:
-          "Naivný Bayesov klasifikátor predpokladá nezávislosť vstupných atribútov, čo zjednodušuje výpočet pravdepodobností.",
-      },
-      {
-        id: 6,
-        type: "single",
         text: "",
         textBeforeTable:
           'Vlastnosti ("bohatý", "pekný") posledných štyroch priateľov Gertrúdy sú zaznamenané v jednoduchej dátovej matici. Vlastnosť alebo „vzťah“ udáva, či Gertrúda ostala s daným priateľom viac ako 1 mesiac, t. j. zaznamenáva dlhodobé vzťahy.',
@@ -147,7 +124,7 @@ export const quizData: QuizData = {
           "Rozdelenie podľa vlastnosti „bohatý“ aj podľa vlastnosti „pekný“ dá v oboch vetvách rovnaké rozloženie tried. Informačný zisk je preto rovnaký, takže ani jedna z týchto vlastností nie je lepšia než druhá.",
       },
       {
-        id: 7,
+        id: 6,
         type: "single",
         text: "Čo inšpirovalo vznik Turingovho testu?",
         options: [
@@ -164,7 +141,7 @@ export const quizData: QuizData = {
           "Turingov test bol inšpirovaný tzv. „imitačnou hrou“, kde sa účastníci snažili rozlíšiť medzi človekom a iným účastníkom na základe odpovedí.",
       },
       {
-        id: 8,
+        id: 7,
         type: "single",
         text: "V spracovaní prirodzeného jazyka (NLP) sa rozkladanie textu na menšie, významové jednotky ako slová alebo vety nazýva:",
         options: [
@@ -178,7 +155,7 @@ export const quizData: QuizData = {
           "Tokenizácia je proces rozdelenia textu na menšie jednotky (tokeny), ako sú slová alebo vety.",
       },
       {
-        id: 9,
+        id: 8,
         type: "multiple",
         text: "Ktorá úloha (z uvedených) je považovaná za náročnú pre roboty, ale jednoduchú pre ľudí?",
         options: [
@@ -192,7 +169,7 @@ export const quizData: QuizData = {
           "Pre roboty sú fyzické úlohy ako manipulácia s objektmi náročné, zatiaľ čo pre ľudí sú prirodzené. Naopak, úlohy ako šach alebo výpočty sú pre počítače jednoduchšie.",
       },
       {
-        id: 10,
+        id: 9,
         type: "multiple",
         text: "Ako sa nazýva stratégia, ktorá využíva hĺbkové vyhľadávanie s postupným zvyšovaním limitu hĺbky pri každej iterácii?",
         options: [
@@ -212,7 +189,7 @@ export const quizData: QuizData = {
           "Iteratívne prehľadávanie do hĺbky opakovane vykonáva DFS s postupne rastúcim limitom hĺbky, čím kombinuje výhody BFS a DFS.",
       },
       {
-        id: 11,
+        id: 10,
         type: "single",
         text: 'Pri "Uniform-cost search" hľadáme najkratšiu cestu, t.j. vyhodnocovanie uzlov predstavuje aktuálnu dĺžku cesty z mesta A. Ak pri prehľadávaní máme nasledovný stav vývoja vyhľadávacieho stromu:',
         image: "/images/question3.png",
@@ -232,7 +209,7 @@ export const quizData: QuizData = {
           "Uniform-cost search vždy rozvíja uzol s najmenšími doterajšími nákladmi (najnižšou hodnotou cesty). V danom stave má najnižšiu hodnotu uzol B.",
       },
       {
-        id: 12,
+        id: 11,
         type: "multiple",
         text: "Čo je v umelej inteligencii pravidlový (rule-based) systém?",
         options: [
@@ -252,7 +229,7 @@ export const quizData: QuizData = {
           "Pravidlový systém využíva množinu pravidiel typu „ak – potom“ (if–then) na inferenciu a rozhodovanie.",
       },
       {
-        id: 13,
+        id: 12,
         type: "single",
         text: "Model učenia s učiteľom dosahuje vysokú presnosť na tréningovej množine, ale nízku presnosť na testovacej. Ako sa nazýva tento jav?",
         options: [
@@ -266,7 +243,7 @@ export const quizData: QuizData = {
           "Preučenie (overfitting) nastáva, keď sa model príliš prispôsobí tréningovým dátam a nedokáže dobre generalizovať na nové (testovacie) dáta.",
       },
       {
-        id: 14,
+        id: 13,
         type: "multiple",
         text: "Čo robí binarizácia s obrazom v rámci rozpoznávania textu?",
         options: [
@@ -292,7 +269,7 @@ export const quizData: QuizData = {
           "Binarizácia prevádza obraz na čiernobiely (binárny), čím oddeľuje text od pozadia a uľahčuje ďalšie spracovanie v OCR.",
       },
       {
-        id: 15,
+        id: 14,
         type: "multiple",
         text: "Aký je dôvod tréningovej množiny v učení s učiteľom (supervised learning)?",
         options: [
@@ -309,7 +286,7 @@ export const quizData: QuizData = {
           "Tréningová množina obsahuje vstupy aj správne výstupy (labely), na základe ktorých sa model učí vzťahy medzi nimi.",
       },
       {
-        id: 16,
+        id: 15,
         type: "multiple",
         text: "Aký je hlavný cieľ lineárnej regresie?",
         options: [
@@ -326,7 +303,7 @@ export const quizData: QuizData = {
           "Lineárna regresia sa používa na modelovanie vzťahu medzi vstupnými premennými a spojitou (numerickou) výstupnou premennou.",
       },
       {
-        id: 17,
+        id: 16,
         type: "single",
         text: "",
         textBeforeTable:
@@ -355,7 +332,7 @@ export const quizData: QuizData = {
           "V každom stave vyberáme prechod s najvyššou Q-hodnotou. Zo stavu A je najlepšie ísť do D (69), z D do B (82), z B do E (78) a z E do Exit (100). Správna cesta je teda A → D → B → E → Exit.",
       },
       {
-        id: 18,
+        id: 17,
         type: "single",
         text: "Aký je účel fitness funkcie v genetickom algoritme?",
         options: [
@@ -375,7 +352,7 @@ export const quizData: QuizData = {
           "Fitness funkcia hodnotí kvalitu kandidátskeho riešenia. V genetickom algoritme teda určuje, ako dobre daný chromozóm rieši daný problém.",
       },
       {
-        id: 19,
+        id: 18,
         type: "single",
         text: "Ktorá z nasledujúcich možností je príkladom neinformovanej vyhľadávacej stratégie?",
         options: [
@@ -392,7 +369,7 @@ export const quizData: QuizData = {
           "Depth-First Search, Uniform Cost Search aj Breadth-First Search patria medzi neinformované vyhľadávacie stratégie, pretože nepoužívajú heuristickú informáciu o cieli.",
       },
       {
-        id: 20,
+        id: 19,
         type: "single",
         text: "Ktorá z nasledujúcich vlastností je charakteristická pre umelú inteligenciu?",
         options: [
@@ -406,7 +383,7 @@ export const quizData: QuizData = {
           "Pre systémy umelej inteligencie je typická schopnosť konať autonómne a zároveň sa prispôsobovať prostrediu alebo novým dátam.",
       },
       {
-        id: 21,
+        id: 20,
         type: "single",
         text: "Čo znamená „priestor stavov“ (state space) v kontexte riešenia problémov?",
         options: [
@@ -420,7 +397,7 @@ export const quizData: QuizData = {
           "Priestor stavov je množina všetkých možných stavov alebo konfigurácií, do ktorých sa problém môže počas riešenia dostať.",
       },
       {
-        id: 22,
+        id: 21,
         type: "single",
         text: "Čo charakterizuje naivný Bayesov klasifikátor?",
         options: [
@@ -440,7 +417,7 @@ export const quizData: QuizData = {
           "Naivný Bayesov klasifikátor je pravdepodobnostný model založený na Bayesovej vete a predpoklade podmienenej nezávislosti príznakov.",
       },
       {
-        id: 23,
+        id: 22,
         type: "single",
         text: "Aký je výstup binarizačného procesu aplikovaného na obraz s textom?",
         options: [
@@ -460,7 +437,7 @@ export const quizData: QuizData = {
           "Binarizácia prevádza obraz na dve hodnoty, typicky čiernu a bielu. Pri texte tak vznikne binárny obraz s oddeleným textom a pozadím.",
       },
       {
-        id: 24,
+        id: 23,
         type: "single",
         text: "Aká je úloha testovacej množiny v učení s učiteľom?",
         options: [
@@ -477,7 +454,7 @@ export const quizData: QuizData = {
           "Testovacia množina slúži na nezávislé vyhodnotenie modelu na dátach, ktoré model počas trénovania nevidel.",
       },
       {
-        id: 25,
+        id: 24,
         type: "single",
         text: "Ktorá z nasledujúcich je výhodou rozhodovacích stromov?",
         options: [
@@ -491,7 +468,7 @@ export const quizData: QuizData = {
           "Rozhodovacie stromy sú obľúbené najmä preto, že ich rozhodovanie sa dá jednoducho interpretovať a vizualizovať.",
       },
       {
-        id: 26,
+        id: 25,
         type: "single",
         text: "Ktorá krivka má lepší výsledok RSS?",
         image: "/images/question4.png",
