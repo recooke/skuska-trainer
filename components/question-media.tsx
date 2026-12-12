@@ -31,7 +31,7 @@ export default function QuestionMedia({ question }: Props) {
         <div className="overflow-hidden rounded-2xl">
           <div className="relative h-72 w-full">
             <Image
-              src={question.image}
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${question.image}`}
               alt="Otazka obrázek"
               fill
               className="object-contain"
