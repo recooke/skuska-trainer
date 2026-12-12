@@ -2,7 +2,7 @@ import { QuizData } from "@/types/quiz";
 
 export const quizData: QuizData = {
   guaranteed: {
-    title: "Testy z minulého roka",
+    title: "UI – Testy z minulého roka",
     description: "",
     questions: [
       {
@@ -485,7 +485,7 @@ export const quizData: QuizData = {
     ],
   },
   extra: {
-    title: "Možné otázky ohľadom obsahu prednášky",
+    title: "UI – Možné otázky ohľadom obsahu prednášky",
     description: "",
     questions: [
       {
@@ -1793,6 +1793,193 @@ export const quizData: QuizData = {
         correctAnswers: ["b"],
         explanation:
           "Generalizácia znamená schopnosť aplikovať naučené vzory na nové dáta.",
+      },
+    ],
+  },
+  dti: {
+    title: "DTI – Testy z minulého roka",
+    description: "Distribuované technológie",
+    questions: [
+      {
+        id: 1,
+        type: "single",
+        text: "Hybridný cloud je tvorený z cloudov:",
+        options: [
+          { id: "a", text: "Public + Private" },
+          { id: "b", text: "Public + Government" },
+          { id: "c", text: "Government + Community" },
+          { id: "d", text: "Community + Private" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Hybridný cloud je kombinácia verejného (public) a privátneho (private) cloudu, ktoré sú prepojené a umožňujú presun dát a aplikácií medzi sebou.",
+      },
+      {
+        id: 2,
+        type: "single",
+        text: "3-vrstvová architektúra klient–server má tieto vrstvy:",
+        options: [
+          { id: "a", text: "dátová, prezentačná, aplikačná" },
+          { id: "b", text: "transportná, relačná, aplikačná" },
+          { id: "c", text: "prezentačná, transportná, relačná" },
+          { id: "d", text: "dátová, relačná, aplikačná" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Trojvrstvová architektúra sa skladá z prezentačnej vrstvy (UI), aplikačnej vrstvy (biznis logika) a dátovej vrstvy (databáza). Transportná a relačná vrstva patria do modelu OSI.",
+      },
+      {
+        id: 3,
+        type: "multiple",
+        text: "Distribuované databázové systémy sa vyznačujú:",
+        options: [
+          { id: "a", text: "DSRBD" },
+          { id: "b", text: "Nízkou redundanciou dát" },
+          { id: "c", text: "Automatickou replikáciou dát" },
+          { id: "d", text: "Častou fragmentáciou dát" },
+        ],
+        correctAnswers: ["a", "c", "d"],
+        explanation:
+          "DDBS sú riadené distribuovaným systémom riadenia báz dát (DSRBD), dáta sa fragmentujú medzi uzly a automaticky replikujú. Replikácia redundanciu naopak zvyšuje, preto „nízka redundancia“ neplatí.",
+      },
+      {
+        id: 4,
+        type: "multiple",
+        text: "DSD podľa spôsobu distribúcie delíme na systémy s:",
+        options: [
+          { id: "a", text: "centralizovanými dátami" },
+          { id: "b", text: "individuálnymi dátami" },
+          { id: "c", text: "opakovanými dátami" },
+          { id: "d", text: "rozčlenenými dátami" },
+        ],
+        correctAnswers: ["a", "c", "d"],
+        explanation:
+          "Podľa spôsobu distribúcie dát rozlišujeme systémy s centralizovanými dátami, s opakovanými (replikovanými) dátami a s rozčlenenými (fragmentovanými) dátami.",
+      },
+      {
+        id: 5,
+        type: "multiple",
+        text: "Distribuované výpočtové prostredie DCE používa rozptýlené služby:",
+        options: [
+          { id: "a", text: "Remote Procedure Call – RPC" },
+          { id: "b", text: "Distribuované časové služby" },
+          { id: "c", text: "Správa mien a adresárov" },
+          { id: "d", text: "Súborový systém NTFS" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "DCE poskytuje RPC, distribuovanú časovú službu (DTS), adresárové a menné služby (CDS/GDS), bezpečnostnú službu a distribuovaný súborový systém DFS. NTFS je lokálny súborový systém Windows.",
+      },
+      {
+        id: 6,
+        type: "multiple",
+        text: "Ktorý systém sa vyznačuje paralelným spracovaním?",
+        options: [
+          { id: "a", text: "cluster" },
+          { id: "b", text: "grid" },
+          { id: "c", text: "cloud" },
+          { id: "d", text: "stanica–server" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "Cluster aj grid rozdeľujú úlohu na časti, ktoré sa spracúvajú paralelne na viacerých uzloch. Cloud je model poskytovania služieb a stanica–server je klasický model klient–server.",
+      },
+      {
+        id: 7,
+        type: "single",
+        text: "Čo je Distributed Hash Table (DHT)?",
+        options: [
+          { id: "a", text: "Distribuovaná databáza na efektívne ukladanie dát" },
+          { id: "b", text: "Štruktúrovaný spôsob ukladania súborov v cloude" },
+          { id: "c", text: "Metóda na sledovanie poradia udalostí" },
+          { id: "d", text: "Algoritmus na zabezpečenie transakcií" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "DHT je distribuované úložisko dvojíc kľúč–hodnota rozložené medzi uzly (napr. Chord, Kademlia), ktoré umožňuje efektívne vyhľadávanie a ukladanie dát.",
+      },
+      {
+        id: 8,
+        type: "multiple",
+        text: "Podľa homogénnosti uzlov DSD delíme na:",
+        options: [
+          { id: "a", text: "homogénne" },
+          { id: "b", text: "heterogénne" },
+          { id: "c", text: "hybridné" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "Homogénne DSD majú na všetkých uzloch rovnaký SRBD, heterogénne používajú na uzloch rôzne SRBD.",
+      },
+      {
+        id: 9,
+        type: "multiple",
+        text: "Transakcia sa vyznačuje:",
+        options: [
+          { id: "a", text: "atomicitou" },
+          { id: "b", text: "permanentnosťou" },
+          { id: "c", text: "náhodnosťou" },
+          { id: "d", text: "ľubovoľným poradím podtransakcií" },
+          { id: "e", text: "izolovanou návratnosťou" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "Transakcia spĺňa vlastnosti ACID: atomicita, konzistentnosť, izolovanosť a trvanlivosť (permanentnosť). Náhodnosť, ľubovoľné poradie ani „izolovaná návratnosť“ medzi ne nepatria.",
+      },
+      {
+        id: 10,
+        type: "multiple",
+        text: "Ktoré sú hlavné charakteristiky distribuovaných systémov?",
+        options: [
+          { id: "a", text: "Transparentnosť" },
+          { id: "b", text: "Otvorenosť" },
+          { id: "c", text: "Súťaživosť o zdroje" },
+          { id: "d", text: "Bezpečnosť" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Medzi hlavné charakteristiky DS patrí transparentnosť, otvorenosť, súbežný prístup (súťaživosť) k zdieľaným zdrojom a škálovateľnosť. Bezpečnosť je skôr výzva (požiadavka) než charakteristika DS.",
+      },
+      {
+        id: 11,
+        type: "multiple",
+        text: "Ktoré modely nasadenia sú bežné v cloud computingu?",
+        options: [
+          { id: "a", text: "Verejný cloud" },
+          { id: "b", text: "Privátny cloud" },
+          { id: "c", text: "Hybridný cloud" },
+          { id: "d", text: "Blockchain cloud" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Bežné modely nasadenia sú verejný, privátny, hybridný (a komunitný) cloud. „Blockchain cloud“ nie je model nasadenia.",
+      },
+      {
+        id: 12,
+        type: "multiple",
+        text: "Ktoré z uvedených riešení patria medzi konsenzuálne algoritmy?",
+        options: [
+          { id: "a", text: "Paxos" },
+          { id: "b", text: "Raft" },
+          { id: "c", text: "HTTP" },
+          { id: "d", text: "Zookeeper" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "Paxos a Raft sú konsenzuálne algoritmy. HTTP je aplikačný protokol a ZooKeeper je koordinačná služba (interne používa protokol ZAB), nie samotný algoritmus.",
+      },
+      {
+        id: 13,
+        type: "single",
+        text: "Pri voľne viazaných systémoch:",
+        options: [
+          { id: "a", text: "má každý počítač vlastnú RAM aj OS" },
+          { id: "b", text: "má každý počítač vlastnú RAM a spoločný OS" },
+          { id: "c", text: "majú všetky počítače spoločnú RAM aj OS" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Vo voľne viazaných (loosely coupled) systémoch má každý uzol vlastnú pamäť aj vlastný operačný systém a komunikujú cez sieť. Spoločnú pamäť majú tesne viazané systémy.",
       },
     ],
   },

@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
-import { QuizMode } from "@/types/quiz";
+import { subjects, SubjectId } from "@/data/subjects";
 
 type Props = {
-  onSelect: (mode: QuizMode) => void;
+  onSelect: (subject: SubjectId) => void;
 };
 
 export default function HomeScreen({ onSelect }: Props) {
+  const activeSubjects = subjects.filter((subject) => !subject.archived);
+
   return (
     <div className="relative flex min-h-[72vh] items-center justify-center">
       <motion.div
@@ -15,27 +17,21 @@ export default function HomeScreen({ onSelect }: Props) {
         className="w-full max-w-xl rounded-3xl border border-white/40 bg-white/75 p-8 shadow-2xl backdrop-blur-xl dark:border-slate-700/50 dark:bg-slate-900/70 md:p-10"
       >
         <h2 className="text-center text-2xl font-bold text-slate-900 dark:text-white md:text-3xl">
-          Vyber si typ testovania
+          Vyber si predmet
         </h2>
 
         <div className="mt-8 grid gap-4">
-          <motion.button
-            whileHover={{ y: -3, scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => onSelect("guaranteed")}
-            className="rounded-2xl bg-slate-900 px-6 py-4 text-lg font-semibold text-white shadow-md transition hover:bg-slate-800 hover:shadow-xl dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
-          >
-            Testy z minulého roka
-          </motion.button>
-
-          <motion.button
-            whileHover={{ y: -3, scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={() => onSelect("extra")}
-            className="rounded-2xl border border-slate-300 bg-white px-6 py-4 text-lg font-semibold text-slate-900 shadow-sm transition hover:bg-slate-50 hover:shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
-          >
-            Možné otázky ohľadom obsahu prednášky
-          </motion.button>
+          {activeSubjects.map((subject) => (
+            <motion.button
+              key={subject.id}
+              whileHover={{ y: -3, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onSelect(subject.id)}
+              className="rounded-2xl bg-slate-900 px-6 py-4 text-lg font-semibold text-white shadow-md transition hover:bg-slate-800 hover:shadow-xl dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white"
+            >
+              {subject.title}
+            </motion.button>
+          ))}
         </div>
       </motion.div>
     </div>

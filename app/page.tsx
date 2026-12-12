@@ -2,22 +2,38 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import ArchiveMenu from "@/components/archive-menu";
 import HomeScreen from "@/components/home-screen";
 import QuizScreen from "@/components/quiz-screen";
+import SubjectScreen from "@/components/subject-screen";
 import ThemeToggle from "@/components/theme-toggle";
+import { SubjectId } from "@/data/subjects";
 import { QuizMode } from "@/types/quiz";
 
 export default function Page() {
-  const [screen, setScreen] = useState<"home" | "quiz">("home");
+  const [screen, setScreen] = useState<"home" | "subject" | "quiz">("home");
+  const [subject, setSubject] = useState<SubjectId | null>(null);
   const [mode, setMode] = useState<QuizMode | null>(null);
-  const isHomeScreen = screen === "home";
+  const isHomeScreen = screen !== "quiz";
+
+  function openSubject(selectedSubject: SubjectId) {
+    setSubject(selectedSubject);
+    setMode(null);
+    setScreen("subject");
+  }
 
   function openMode(selectedMode: QuizMode) {
     setMode(selectedMode);
     setScreen("quiz");
   }
 
+  function backToSubject() {
+    setMode(null);
+    setScreen(subject ? "subject" : "home");
+  }
+
   function goHome() {
+    setSubject(null);
     setMode(null);
     setScreen("home");
   }
@@ -69,12 +85,15 @@ export default function Page() {
       <div className="relative z-10 mx-auto max-w-6xl">
         <header className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="text-center sm:text-left">
-            <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl">
-              Skuska Trainer
-            </h1>
+            <button onClick={goHome} className="cursor-pointer">
+              <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl">
+                Skuska Trainer
+              </h1>
+            </button>
           </div>
 
-          <div className="flex justify-center sm:justify-end">
+          <div className="flex justify-center gap-3 sm:justify-end">
+            <ArchiveMenu onSelect={openSubject} />
             <ThemeToggle />
           </div>
         </header>
@@ -88,7 +107,21 @@ export default function Page() {
               exit={{ opacity: 0, y: -20, scale: 0.98 }}
               transition={{ duration: 0.35, ease: "easeInOut" }}
             >
-              <HomeScreen onSelect={openMode} />
+              <HomeScreen onSelect={openSubject} />
+            </motion.div>
+          ) : screen === "subject" && subject ? (
+            <motion.div
+              key={`subject-screen-${subject}`}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.98 }}
+              transition={{ duration: 0.35, ease: "easeInOut" }}
+            >
+              <SubjectScreen
+                subjectId={subject}
+                onSelect={openMode}
+                onBack={goHome}
+              />
             </motion.div>
           ) : (
             mode && (
@@ -99,7 +132,7 @@ export default function Page() {
                 exit={{ opacity: 0, y: -20, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: "easeInOut" }}
               >
-                <QuizScreen mode={mode} onBack={goHome} />
+                <QuizScreen mode={mode} onBack={backToSubject} />
               </motion.div>
             )
           )}
