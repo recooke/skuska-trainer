@@ -1802,7 +1802,7 @@ export const quizData: QuizData = {
     questions: [
       {
         id: 1,
-        type: "single",
+        type: "multiple",
         text: "Hybridný cloud je tvorený z cloudov:",
         options: [
           { id: "a", text: "Public + Private" },
@@ -1810,9 +1810,9 @@ export const quizData: QuizData = {
           { id: "c", text: "Government + Community" },
           { id: "d", text: "Community + Private" },
         ],
-        correctAnswers: ["a"],
+        correctAnswers: ["a", "d"],
         explanation:
-          "Hybridný cloud je kombinácia verejného (public) a privátneho (private) cloudu, ktoré sú prepojené a umožňujú presun dát a aplikácií medzi sebou.",
+          "Podľa NIST je hybridný cloud spojením dvoch alebo viacerých odlišných cloudových infraštruktúr (privátnej, komunitnej alebo verejnej), ktoré zostávajú samostatné, ale sú prepojené technológiou umožňujúcou prenos dát a aplikácií. Platí teda Public + Private aj Community + Private. „Government cloud“ nie je samostatný model nasadenia podľa NIST.",
       },
       {
         id: 2,
