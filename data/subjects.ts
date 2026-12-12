@@ -16,7 +16,10 @@ export const subjects: Subject[] = [
     title: "DTI",
     description: "Distribuované technológie",
     archived: false,
-    tests: [{ mode: "dti", label: "Testy z minulého roka" }],
+    tests: [
+      { mode: "dti", label: "Testy z minulého roka" },
+      { mode: "dtiBook", label: "Otázky z učebnice" },
+    ],
   },
   {
     id: "ui",

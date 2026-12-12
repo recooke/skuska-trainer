@@ -32,6 +32,6 @@ export type QuizCategory = {
   questions: QuizQuestion[];
 };
 
-export type QuizMode = "guaranteed" | "extra" | "dti";
+export type QuizMode = "guaranteed" | "extra" | "dti" | "dtiBook";
 
 export type QuizData = Record<QuizMode, QuizCategory>;

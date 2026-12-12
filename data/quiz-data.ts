@@ -1812,7 +1812,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "d"],
         explanation:
-          "Podľa NIST je hybridný cloud spojením dvoch alebo viacerých odlišných cloudových infraštruktúr (privátnej, komunitnej alebo verejnej), ktoré zostávajú samostatné, ale sú prepojené technológiou umožňujúcou prenos dát a aplikácií. Platí teda Public + Private aj Community + Private. „Government cloud“ nie je samostatný model nasadenia podľa NIST.",
+          "Hybridný cloud spája privátny cloud s inou samostatnou cloudovou infraštruktúrou (verejnou alebo komunitnou), ktoré sú prepojené a umožňujú prenos dát a aplikácií (definícia NIST). Učebnica medzi modelmi nasadenia uvádza Public, Private, Hybrid, Government a Community cloud.",
       },
       {
         id: 2,
@@ -1872,7 +1872,7 @@ export const quizData: QuizData = {
       },
       {
         id: 6,
-        type: "multiple",
+        type: "single",
         text: "Ktorý systém sa vyznačuje paralelným spracovaním?",
         options: [
           { id: "a", text: "cluster" },
@@ -1880,9 +1880,9 @@ export const quizData: QuizData = {
           { id: "c", text: "cloud" },
           { id: "d", text: "stanica–server" },
         ],
-        correctAnswers: ["a", "b"],
+        correctAnswers: ["a"],
         explanation:
-          "Cluster aj grid rozdeľujú úlohu na časti, ktoré sa spracúvajú paralelne na viacerých uzloch. Cloud je model poskytovania služieb a stanica–server je klasický model klient–server.",
+          "Podľa učebnice tvorí cluster skupina PC vzájomne prepojených sieťou, ktorá pracuje spolu ako paralelný počítač. GRID je definovaný inak – ako spojenie zdrojov geograficky nezávislých uzlov. (Učebnica, s. 53, 64)",
       },
       {
         id: 7,
@@ -1922,9 +1922,9 @@ export const quizData: QuizData = {
           { id: "d", text: "ľubovoľným poradím podtransakcií" },
           { id: "e", text: "izolovanou návratnosťou" },
         ],
-        correctAnswers: ["a", "b"],
+        correctAnswers: ["a", "b", "e"],
         explanation:
-          "Transakcia spĺňa vlastnosti ACID: atomicita, konzistentnosť, izolovanosť a trvanlivosť (permanentnosť). Náhodnosť, ľubovoľné poradie ani „izolovaná návratnosť“ medzi ne nepatria.",
+          "Učebnica uvádza štyri vlastnosti transakcie: atomicita (vykoná sa celá alebo vôbec), izolovaná návratnosť (odvolanie jednej transakcie neovplyvní ostatné), permanentnosť (úspešné zmeny sa zachovajú) a usporiadanosť (výsledok zodpovedá sériovému vykonaniu). Náhodnosť ani ľubovoľné poradie podtransakcií medzi ne nepatria. (Učebnica, s. 27)",
       },
       {
         id: 10,
@@ -1938,7 +1938,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "b", "c"],
         explanation:
-          "Medzi hlavné charakteristiky DS patrí transparentnosť, otvorenosť, súbežný prístup (súťaživosť) k zdieľaným zdrojom a škálovateľnosť. Bezpečnosť je skôr výzva (požiadavka) než charakteristika DS.",
+          "Na snímke „Vlastnosti DSD“ sa uvádza, že procesory sú územne rozložené, distribuované sú dáta aj výpočtové kapacity a procesy vzájomne súťažia o zdroje. K tomu patrí transparentnosť (systém sa javí ako jeden celok) a otvorenosť. Bezpečnosť je samostatná téma (informačná bezpečnosť), nie charakteristika DSD. (Učebnica, s. 2–4)",
       },
       {
         id: 11,
@@ -1980,6 +1980,614 @@ export const quizData: QuizData = {
         correctAnswers: ["a"],
         explanation:
           "Vo voľne viazaných (loosely coupled) systémoch má každý uzol vlastnú pamäť aj vlastný operačný systém a komunikujú cez sieť. Spoločnú pamäť majú tesne viazané systémy.",
+      },
+    ],
+  },
+  dtiBook: {
+    title: "DTI – Otázky z učebnice",
+    description: "Peter Schmidt: Distribuované spracovanie dát",
+    questions: [
+      {
+        id: 1,
+        type: "multiple",
+        text: "Čo je charakteristické pre cloud computing podľa jeho definície?",
+        options: [
+          { id: "a", text: "Fyzická infraštruktúra je pre užívateľa skrytá" },
+          { id: "b", text: "Užívateľ musí vlastniť všetky fyzické servery" },
+          { id: "c", text: "Výpočtový výkon možno poskytovať ako službu cez internet" },
+          { id: "d", text: "Diskovú kapacitu nemožno poskytovať ako službu" },
+        ],
+        correctAnswers: ["a", "c"],
+        explanation:
+          "Fyzická infraštruktúra je pred používateľom skrytá; výpočtový výkon aj disková kapacita sa poskytujú ako služba cez internet pomocou virtualizácie. (Učebnica, s. 39)",
+      },
+      {
+        id: 2,
+        type: "single",
+        text: "Ktoré tri základné časti podľa učebného materiálu tvoria aplikáciu?",
+        options: [
+          { id: "a", text: "Používateľské rozhranie, aplikačné programy, dáta" },
+          { id: "b", text: "Transportná, relačná a aplikačná vrstva" },
+          { id: "c", text: "Používateľské rozhranie, sieťový protokol, firewall" },
+          { id: "d", text: "Dátový procesor, časový server, operačný systém" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Aplikáciu tvorí používateľské rozhranie, aplikačné programy (logika systému) a dáta. (Učebnica, s. 35)",
+      },
+      {
+        id: 3,
+        type: "multiple",
+        text: "Ktoré vlastnosti DDBS sú uvedené na snímkach „Charakteristika vlastností DDBS“?",
+        options: [
+          { id: "a", text: "Nezávislosť od fragmentácie" },
+          { id: "b", text: "Závislosť od centrálneho uzla" },
+          { id: "c", text: "Nezávislosť od duplikácie" },
+          { id: "d", text: "Nezávislosť od umiestnenia dát" },
+        ],
+        correctAnswers: ["a", "c", "d"],
+        explanation:
+          "Učebnica uvádza nezávislosť od fragmentácie, od duplikácie a od umiestnenia dát. Uvádza tiež nezávislosť od centrálneho uzla – závislosť od neho vlastnosťou DDBS nie je. (Učebnica, s. 23–24)",
+      },
+      {
+        id: 4,
+        type: "multiple",
+        text: "Aké druhy fragmentácie dát uvádza učebný materiál?",
+        options: [
+          { id: "a", text: "Horizontálna" },
+          { id: "b", text: "Vertikálna" },
+          { id: "c", text: "Kombinovaná" },
+          { id: "d", text: "Transakčná" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Fragmentácia môže byť horizontálna (delenie riadkov), vertikálna (delenie stĺpcov) alebo kombinovaná. Transakčná fragmentácia neexistuje. (Učebnica, s. 27)",
+      },
+      {
+        id: 5,
+        type: "multiple",
+        text: "Ktoré tvrdenia sú uvedené na snímke „Vlastnosti DSD“?",
+        options: [
+          { id: "a", text: "Procesory sú územne rozložené a vzájomne prepojené" },
+          { id: "b", text: "Distribuované sú dáta aj výpočtové kapacity" },
+          { id: "c", text: "Procesy vzájomne súťažia o zdroje" },
+          { id: "d", text: "Všetky dáta aj výpočtové kapacity musia byť v jedinom uzle" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Procesory sú územne rozložené a prepojené systémom prenosu dát, distribuované sú dáta aj výpočtové kapacity a procesy vzájomne súťažia o zdroje. (Učebnica, s. 4)",
+      },
+      {
+        id: 6,
+        type: "multiple",
+        text: "Ktoré priradenia služieb sú správne podľa učebného materiálu?",
+        options: [
+          { id: "a", text: "TEaaS – poskytovanie testovacieho prostredia" },
+          { id: "b", text: "Desktop as a Service – outsourcing virtuálnej desktopovej infraštruktúry" },
+          { id: "c", text: "BaaS (Backend as a Service) – podpora vývoja mobilných aplikácií" },
+          { id: "d", text: "STaaS – riadenie distribuovaných transakcií" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "TEaaS poskytuje testovacie prostredie, Desktop as a Service virtuálne desktopy a BaaS urýchľuje vývoj mobilných aplikácií. STaaS je prenájom úložného priestoru, nie riadenie transakcií. (Učebnica, s. 48, 51–52)",
+      },
+      {
+        id: 7,
+        type: "multiple",
+        text: "Pri centralizovanom spracovaní dát",
+        options: [
+          { id: "a", text: "sa spracovanie vykonáva len v jednom uzle" },
+          { id: "b", text: "sú všetky funkcie rozptýlené medzi uzlami" },
+          { id: "c", text: "sú dáta a riadenie centralizované" },
+          { id: "d", text: "je nevyhnutná autonómia všetkých uzlov" },
+        ],
+        correctAnswers: ["a", "c"],
+        explanation:
+          "Centralizované spracovanie prebieha v jednom uzle, v ktorom sú sústredené technické prostriedky, dáta, riadenie aj funkcie aplikácií. (Učebnica, s. 2)",
+      },
+      {
+        id: 8,
+        type: "single",
+        text: "Čo znamená transparencia DSD?",
+        options: [
+          { id: "a", text: "povinnosť používateľa poznať adresu každého uzla" },
+          { id: "b", text: "schopnosť systému javiť sa používateľovi ako jeden celok" },
+          { id: "c", text: "spracovanie bez komunikácie medzi uzlami" },
+          { id: "d", text: "úplné odstránenie všetkých porúch" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Transparencia znamená jednotný vonkajší obraz systému – jeho distribuovaná vnútorná štruktúra je pred používateľom skrytá. (Učebnica, s. 2)",
+      },
+      {
+        id: 9,
+        type: "single",
+        text: "Transparencia umiestnenia umožňuje",
+        options: [
+          { id: "a", text: "prístup k objektom bez znalosti ich umiestnenia" },
+          { id: "b", text: "iba lokálny prístup k dátam" },
+          { id: "c", text: "zmenu prístupových práv pri každom presune" },
+          { id: "d", text: "povinné zadávanie fyzickej adresy zdroja" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Používateľ pristupuje k objektu bez toho, aby vedel, v ktorom uzle je fyzicky uložený. (Učebnica, s. 3)",
+      },
+      {
+        id: 10,
+        type: "multiple",
+        text: "K cieľom distribuovaného spracovania dát patria (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "zvýšenie objemu prenášaných dát" },
+          { id: "b", text: "rozloženie záťaže" },
+          { id: "c", text: "minimalizácia nákladov na komunikáciu" },
+          { id: "d", text: "zvýšenie spoľahlivosti spracovania" },
+        ],
+        correctAnswers: ["b", "c", "d"],
+        explanation:
+          "Cieľmi DSD sú rozloženie záťaže, zníženie nákladov na komunikáciu a zvýšenie spoľahlivosti. Väčší objem prenášaných dát cieľom nie je. (Učebnica, s. 3)",
+      },
+      {
+        id: 11,
+        type: "multiple",
+        text: "Multiprocesorové systémy sa vyznačujú (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "tesnou väzbou procesorov" },
+          { id: "b", text: "vlastnou nezávislou RAM každého samostatného PC" },
+          { id: "c", text: "jedným operačným systémom" },
+          { id: "d", text: "spoločnou pamäťou a taktom" },
+        ],
+        correctAnswers: ["a", "c", "d"],
+        explanation:
+          "Tesne viazané procesory zdieľajú pamäť a taktovací systém a pracujú pod jedným OS. Samostatné PC s vlastnou RAM patria k voľne viazaným systémom. (Učebnica, s. 4)",
+      },
+      {
+        id: 12,
+        type: "multiple",
+        text: "Pri systémoch s opakovanými dátami (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "sú rovnaké dáta uložené vo viacerých uzloch" },
+          { id: "b", text: "je aktualizácia dát náročnejšia" },
+          { id: "c", text: "sa všetky dáta nachádzajú výhradne v jednom uzle" },
+          { id: "d", text: "sa môže zvýšiť spoľahlivosť systému" },
+        ],
+        correctAnswers: ["a", "b", "d"],
+        explanation:
+          "Replikácia ukladá rovnaké dáta vo viacerých uzloch – zvyšuje spoľahlivosť, ale sťažuje konzistentnú aktualizáciu kópií. (Učebnica, s. 7)",
+      },
+      {
+        id: 13,
+        type: "multiple",
+        text: "Pri architektúre klient/server",
+        options: [
+          { id: "a", text: "sa požiadavky spracúvajú na serveri" },
+          { id: "b", text: "klient požaduje službu od iného softvérového procesu" },
+          { id: "c", text: "server nikdy nespolupracuje s ďalším serverom" },
+          { id: "d", text: "spracovanie prebieha výhradne na pracovnej stanici" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "Klient požaduje službu, server požiadavku spracuje. Servery môžu spolupracovať aj navzájom. (Učebnica, s. 8)",
+      },
+      {
+        id: 14,
+        type: "single",
+        text: "Na rozdiel od bežnej počítačovej siete sa DSD používateľovi javí ako",
+        options: [
+          { id: "a", text: "sústava diskov s povinným manuálnym výberom" },
+          { id: "b", text: "virtuálny jednopočítačový systém" },
+          { id: "c", text: "systém bez riadiacich funkcií" },
+          { id: "d", text: "samostatný nesieťový počítač" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "DSD sám zabezpečuje riadenie, skrýva umiestnenie uzlov a dát a javí sa ako virtuálny jednopočítačový systém. (Učebnica, s. 8)",
+      },
+      {
+        id: 15,
+        type: "multiple",
+        text: "Informačná bezpečnosť chráni dáta pred",
+        options: [
+          { id: "a", text: "stratou" },
+          { id: "b", text: "zanesením chýb" },
+          { id: "c", text: "zneužitím" },
+          { id: "d", text: "každým oprávneným čítaním" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Informačná bezpečnosť chráni dáta pred stratou, zanesením chýb a zneužitím – nie pred oprávneným čítaním. (Učebnica, s. 10)",
+      },
+      {
+        id: 16,
+        type: "multiple",
+        text: "Autorizácia určuje",
+        options: [
+          { id: "a", text: "ktorý používateľ má prístup ku ktorým súborom" },
+          { id: "b", text: "či je povolené čítanie alebo aj zápis" },
+          { id: "c", text: "či má server verejný šifrovací kľúč" },
+          { id: "d", text: "totožnosť používateľa pomocou hesla" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "Autorizácia určuje prístupové práva a povolené operácie. Overenie totožnosti (napr. heslom) je autentifikácia. (Učebnica, s. 12)",
+      },
+      {
+        id: 17,
+        type: "single",
+        text: "Pri symetrickom šifrovaní sa používa",
+        options: [
+          { id: "a", text: "verejný kľúč na šifrovanie a súkromný na dešifrovanie" },
+          { id: "b", text: "jeden kľúč na šifrovanie aj dešifrovanie" },
+          { id: "c", text: "iba kontrolný súčet bez kľúča" },
+          { id: "d", text: "výhradne verejný kľúč bez možnosti dešifrovania" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "Symetrické šifrovanie používa jeden tajný kľúč na šifrovanie aj dešifrovanie. Pár verejný/súkromný kľúč je asymetrické šifrovanie. (Učebnica, s. 11)",
+      },
+      {
+        id: 18,
+        type: "multiple",
+        text: "Virtuálna privátna sieť VPN podľa materiálu využíva (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "zapuzdrenie IP" },
+          { id: "b", text: "šifrovanú autentizáciu" },
+          { id: "c", text: "šifrovanie dátovej časti" },
+          { id: "d", text: "odstránenie kontroly prístupu" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "VPN využíva zapuzdrenie IP, šifrovanú autentizáciu a šifrovanie dátovej časti – vytvára zabezpečený tunel. (Učebnica, s. 14)",
+      },
+      {
+        id: 19,
+        type: "multiple",
+        text: "Podľa štruktúry distribuované OS rozlišujeme",
+        options: [
+          { id: "a", text: "s monolitickým jadrom" },
+          { id: "b", text: "s vrstvovou štruktúrou" },
+          { id: "c", text: "s modelom klient/server" },
+          { id: "d", text: "s modelom OLAP" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Distribuované OS majú monolitické jadro, vrstvovú štruktúru alebo model klient/server. OLAP je analytické spracovanie dát. (Učebnica, s. 14)",
+      },
+      {
+        id: 20,
+        type: "multiple",
+        text: "Prispôsobivosť distribuovaných operačných systémov zahŕňa (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "autonómiu počítačov" },
+          { id: "b", text: "migráciu procesov a prostriedkov" },
+          { id: "c", text: "vyvažovanie výpočtovej záťaže" },
+          { id: "d", text: "povinné riadenie každého rozhodnutia jediným procesorom" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Prispôsobivosť zabezpečuje autonómia počítačov, decentralizácia rozhodovania, migrácia procesov a automatické vyvažovanie záťaže. (Učebnica, s. 17)",
+      },
+      {
+        id: 21,
+        type: "multiple",
+        text: "Distribuovaný OS s vrstvovou štruktúrou (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "využíva služby nižšej vrstvy" },
+          { id: "b", text: "poskytuje služby vyššej vrstve" },
+          { id: "c", text: "má výhradne jednu vrstvu" },
+          { id: "d", text: "môže byť rozšírený ďalšími vrstvami" },
+        ],
+        correctAnswers: ["a", "b", "d"],
+        explanation:
+          "Každá vrstva využíva rozhranie nižšej vrstvy a poskytuje služby vyššej; ďalšie vrstvy systém rozširujú. (Učebnica, s. 18, 21)",
+      },
+      {
+        id: 22,
+        type: "single",
+        text: "Distribuovaný databázový systém je",
+        options: [
+          { id: "a", text: "množina logicky zviazaných databáz v uzloch prepojených sieťou" },
+          { id: "b", text: "databáza bez akejkoľvek logickej väzby medzi uzlami" },
+          { id: "c", text: "výhradne jedna tabuľka na jednom počítači" },
+          { id: "d", text: "iba komunikačný protokol" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "DDBS je množina logicky zviazaných lokálnych databáz v uzloch prepojených sieťou. (Učebnica, s. 22)",
+      },
+      {
+        id: 23,
+        type: "multiple",
+        text: "Lokálna autonómia DDBS znamená, že",
+        options: [
+          { id: "a", text: "všetky činnosti uzla riadi iný centrálny uzol" },
+          { id: "b", text: "činnosti daného uzla sú riadené týmto uzlom" },
+          { id: "c", text: "lokálnemu uzlu prináleží ochrana a integrita jeho dát" },
+          { id: "d", text: "lokálne dáta nesmú byť dostupné z iných uzlov" },
+        ],
+        correctAnswers: ["b", "c"],
+        explanation:
+          "Uzol riadi vlastné činnosti a zodpovedá za ochranu a integritu svojich dát, ktoré však môžu byť dostupné aj z iných uzlov. (Učebnica, s. 23)",
+      },
+      {
+        id: 24,
+        type: "multiple",
+        text: "K základným komponentom funkčného modelu DSRBD patria",
+        options: [
+          { id: "a", text: "časový server" },
+          { id: "b", text: "používateľský procesor UP" },
+          { id: "c", text: "dátový procesor DP" },
+          { id: "d", text: "sieťový firewall" },
+        ],
+        correctAnswers: ["b", "c"],
+        explanation:
+          "Používateľský procesor (UP) interpretuje požiadavky, kontroluje práva a globálne optimalizuje dopyt. Dátový procesor (DP) zabezpečuje lokálny prístup, konzistenciu a fyzickú prácu s databázou. (Učebnica, s. 25–26)",
+      },
+      {
+        id: 25,
+        type: "single",
+        text: "Kde je podľa snímky „Efektívne spracovanie požiadavky“ umiestnený replikovaný katalóg slovníka dát?",
+        options: [
+          { id: "a", text: "len v uzle používateľa" },
+          { id: "b", text: "v jednom centrálnom uzle" },
+          { id: "c", text: "v každom uzle" },
+          { id: "d", text: "iba mimo distribuovanej siete" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "Replikovaný katalóg je v každom uzle. Centralizovaný katalóg je v jednom uzle, lokálny má každý uzol vlastný. (Učebnica, s. 26)",
+      },
+      {
+        id: 26,
+        type: "multiple",
+        text: "Cieľom fragmentácie a vhodnej alokácie dát je (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "zvýšenie dostupnosti dát" },
+          { id: "b", text: "umiestnenie často používaných dát bližšie k miestu spotreby" },
+          { id: "c", text: "zvýšenie zbytočnej sieťovej prevádzky" },
+          { id: "d", text: "minimalizácia nákladov na komunikáciu" },
+        ],
+        correctAnswers: ["a", "b", "d"],
+        explanation:
+          "Fragmentácia a umiestnenie dát bližšie k miestu použitia znižujú prenos po sieti, zvyšujú dostupnosť a efektivitu spracovania požiadaviek. (Učebnica, s. 24, 27)",
+      },
+      {
+        id: 27,
+        type: "single",
+        text: "Globálna (distribuovaná) transakcia",
+        options: [
+          { id: "a", text: "pracuje so zdrojmi rozptýlenými do viacerých uzlov" },
+          { id: "b", text: "má všetky zdroje iba v jednom uzle" },
+          { id: "c", text: "je vždy iba dávková" },
+          { id: "d", text: "nemôže obsahovať podtransakcie" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Globálna transakcia pracuje so zdrojmi viacerých uzlov. Lokálna transakcia je obmedzená na jeden uzol. (Učebnica, s. 28)",
+      },
+      {
+        id: 28,
+        type: "multiple",
+        text: "Úlohou modulu riadenia transakcií je",
+        options: [
+          { id: "a", text: "analyzovať požiadavky transakcie" },
+          { id: "b", text: "rozdeliť transakcie na podtransakcie" },
+          { id: "c", text: "spojiť medzivýsledky a odovzdať výsledok používateľovi" },
+          { id: "d", text: "nahradiť operačný systém všetkých uzlov" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Modul analyzuje transakciu, rozdelí ju na podtransakcie, spojí medzivýsledky a odovzdá výsledok. Operačný systém nenahrádza. (Učebnica, s. 28)",
+      },
+      {
+        id: 29,
+        type: "multiple",
+        text: "K pesimistickým metódam synchronizácie patria (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "zámka" },
+          { id: "b", text: "časová značka" },
+          { id: "c", text: "hlasovanie" },
+          { id: "d", text: "odklad kontroly konfliktu výhradne do zápisu" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Pesimistické metódy sú zámky, časové značky, hlasovanie a time-out. Kontrola konfliktu až pri zápise je optimistický prístup. (Učebnica, s. 30)",
+      },
+      {
+        id: 30,
+        type: "single",
+        text: "Optimistické metódy synchronizácie sú vhodné najmä",
+        options: [
+          { id: "a", text: "pri nízkej pravdepodobnosti kolízie" },
+          { id: "b", text: "ak je nutné uzamknúť objekt už pri každom čítaní" },
+          { id: "c", text: "ak systém nemá kontrolovať konflikty" },
+          { id: "d", text: "pri povinnom zablokovaní všetkých uzlov" },
+        ],
+        correctAnswers: ["a"],
+        explanation:
+          "Optimistický prístup predpokladá zriedkavé konflikty – kontroluje ich až pri zápise namiesto vopred zamknutého objektu. (Učebnica, s. 30)",
+      },
+      {
+        id: 31,
+        type: "multiple",
+        text: "Pri dvojfázovom potvrdzovacom protokole (2PC)",
+        options: [
+          { id: "a", text: "sa v prvej fáze zisťuje úspešnosť čiastkových transakcií" },
+          { id: "b", text: "sa pri úspechu všetkých účastníkov vykoná Commit" },
+          { id: "c", text: "sa pri neúspechu účastníka vždy zachovajú čiastočné zmeny" },
+          { id: "d", text: "sa pri neúspechu vykoná Rollback" },
+        ],
+        correctAnswers: ["a", "b", "d"],
+        explanation:
+          "V prvej fáze čiastkové transakcie hlásia primárnej transakcii úspech alebo neúspech. V druhej fáze sa pri úspechu všetkých vykoná Commit, inak Rollback. (Učebnica, s. 31)",
+      },
+      {
+        id: 32,
+        type: "multiple",
+        text: "Systém master–slave sa vyznačuje (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "jedným riadiacim procesom rozdeľujúcim požiadavky" },
+          { id: "b", text: "špecializáciou podriadených procesorov" },
+          { id: "c", text: "možným zahltením riadiaceho procesu" },
+          { id: "d", text: "úplnou absenciou riadiaceho procesu" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Master rozdeľuje požiadavky, podriadené procesory sú špecializované. Úzkym miestom je možné zahltenie riadiaceho procesu. (Učebnica, s. 32)",
+      },
+      {
+        id: 33,
+        type: "multiple",
+        text: "K nevýhodám distribuovaného aplikačného podsystému patria",
+        options: [
+          { id: "a", text: "náročnejšia aktualizácia a synchronizácia dát" },
+          { id: "b", text: "nižšia zložitosť každého distribuovaného systému" },
+          { id: "c", text: "vyššie nároky na ochranu dát" },
+          { id: "d", text: "väčšie nároky na riadenie distribuovaných transakcií" },
+        ],
+        correctAnswers: ["a", "c", "d"],
+        explanation:
+          "Distribuované aplikácie sú náročnejšie na synchronizáciu dát, riadenie transakcií, ochranu dát a správu. (Učebnica, s. 35)",
+      },
+      {
+        id: 34,
+        type: "multiple",
+        text: "Remote Procedure Call (RPC) umožňuje",
+        options: [
+          { id: "a", text: "volanie procedúry na vzdialenom uzle" },
+          { id: "b", text: "skryť pred používateľom, či procedúra beží lokálne alebo vzdialene" },
+          { id: "c", text: "výhradne lokálne spracovanie bez siete" },
+          { id: "d", text: "nahradiť všetky mechanizmy autentizácie" },
+        ],
+        correctAnswers: ["a", "b"],
+        explanation:
+          "RPC umožňuje volať vzdialenú procedúru ako lokálnu – miesto vykonania je skryté. Bezpečnostné mechanizmy nenahrádza. (Učebnica, s. 38)",
+      },
+      {
+        id: 35,
+        type: "multiple",
+        text: "K hlavným charakteristikám cloud computingu patria (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "škálovateľnosť" },
+          { id: "b", text: "merateľnosť služieb" },
+          { id: "c", text: "platba za spotrebované prostriedky (pay as you go)" },
+          { id: "d", text: "pevná kapacita bez možnosti prispôsobenia záťaži" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Cloud sa dynamicky škáluje, meria spotrebu a umožňuje platiť len za skutočne využité prostriedky. (Učebnica, s. 40–41)",
+      },
+      {
+        id: 36,
+        type: "single",
+        text: "Ktorý model poskytuje CPU, RAM, dátový priestor a sieťové služby ako infraštruktúru?",
+        options: [
+          { id: "a", text: "SaaS" },
+          { id: "b", text: "PaaS" },
+          { id: "c", text: "IaaS" },
+          { id: "d", text: "TEaaS" },
+        ],
+        correctAnswers: ["c"],
+        explanation:
+          "IaaS poskytuje výpočtovú, sieťovú a úložnú infraštruktúru. PaaS je vývojová platforma, SaaS hotový softvér, TEaaS testovacie prostredie. (Učebnica, s. 43–45, 51)",
+      },
+      {
+        id: 37,
+        type: "single",
+        text: "PaaS (Platform as a Service) poskytuje",
+        options: [
+          { id: "a", text: "výhradne hotovú koncovú aplikáciu" },
+          { id: "b", text: "platformu na návrh, vývoj, testovanie a nasadenie aplikácií" },
+          { id: "c", text: "iba prenájom diskového priestoru" },
+          { id: "d", text: "iba ochranu pred malvérom" },
+        ],
+        correctAnswers: ["b"],
+        explanation:
+          "PaaS poskytuje prostredie pre celý životný cyklus aplikácie – návrh, vývoj, testovanie a nasadenie – bez lokálnej inštalácie platformy. (Učebnica, s. 45)",
+      },
+      {
+        id: 38,
+        type: "multiple",
+        text: "Pre SaaS je charakteristické",
+        options: [
+          { id: "a", text: "poskytovanie softvéru cez internet" },
+          { id: "b", text: "centrálna správa softvéru poskytovateľom" },
+          { id: "c", text: "nutnosť prevádzkovať celú infraštruktúru u zákazníka" },
+          { id: "d", text: "využívanie služby prostredníctvom internetového pripojenia" },
+        ],
+        correctAnswers: ["a", "b", "d"],
+        explanation:
+          "SaaS je hotová aplikácia ako služba spravovaná poskytovateľom; zákazník sa pripája cez internet a infraštruktúru neprevádzkuje. (Učebnica, s. 45–46)",
+      },
+      {
+        id: 39,
+        type: "multiple",
+        text: "Ktoré priradenia cloudových služieb sú správne (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "STaaS – prenájom úložného priestoru" },
+          { id: "b", text: "SECaaS – bezpečnostné služby" },
+          { id: "c", text: "Data as a Service – poskytovanie dát na požiadanie" },
+          { id: "d", text: "Desktop as a Service – výhradne fyzický predaj PC" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "STaaS poskytuje úložisko, SECaaS bezpečnostné služby, Data as a Service prístup k dátam. Desktop as a Service poskytuje virtuálne desktopy. (Učebnica, s. 48–51)",
+      },
+      {
+        id: 40,
+        type: "multiple",
+        text: "GRID computing sa vyznačuje (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "využívaním nevyužitých výpočtových zdrojov zariadení" },
+          { id: "b", text: "heterogénnymi architektúrami a OS" },
+          { id: "c", text: "využívaním middleware na spoluprácu uzlov" },
+          { id: "d", text: "povinným umiestnením všetkých uzlov do jednej miestnosti" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "GRID spája geograficky nezávislé, aj heterogénne zdroje; spoluprácu uzlov riadi middleware a využíva sa voľný výpočtový výkon. (Učebnica, s. 53–54)",
+      },
+      {
+        id: 41,
+        type: "multiple",
+        text: "Ktoré tvrdenia o klastroch a gridových projektoch sú správne (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "klaster tvoria počítače prepojené sieťou a pracujúce ako paralelný počítač" },
+          { id: "b", text: "Folding@home sa zaoberá skladaním proteínov" },
+          { id: "c", text: "BOINC je otvorená platforma distribuovaných výpočtov" },
+          { id: "d", text: "SETI@home sa zaoberá výhradne zálohovaním podnikových databáz" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "Klaster spája počítače na paralelné úlohy; Folding@home skúma skladanie proteínov, BOINC je platforma distribuovaných výpočtov a SETI@home analyzuje rádiové signály. (Učebnica, s. 59–61, 64)",
+      },
+      {
+        id: 42,
+        type: "multiple",
+        text: "SOA (servisne orientovaná architektúra) je založená na (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "integrácii procesov a aplikácií pomocou špecifických IT služieb" },
+          { id: "b", text: "jedinom veľkom nedeliteľnom programe" },
+          { id: "c", text: "malých modulárnych komponentoch a službách" },
+          { id: "d", text: "zákaze opakovaného využitia služieb" },
+        ],
+        correctAnswers: ["a", "c"],
+        explanation:
+          "SOA skladá systém z modulárnych služieb, ktoré umožňujú integrovať procesy a aplikácie, namiesto jedného veľkého monolitu. (Učebnica, s. 64)",
+      },
+      {
+        id: 43,
+        type: "multiple",
+        text: "Ktoré tvrdenia o OLTP, OLAP a úrovniach riadenia sú správne (podľa učebného materiálu)",
+        options: [
+          { id: "a", text: "OLTP spracúva veľké množstvo drobných transakcií v reálnom čase" },
+          { id: "b", text: "OLAP podporuje analytické spracovanie agregovaných a historických dát" },
+          { id: "c", text: "EIS podporuje strategické riadenie, MIS taktické" },
+          { id: "d", text: "OLAP slúži výhradne na rutinné zadávanie aktuálnych transakcií" },
+        ],
+        correctAnswers: ["a", "b", "c"],
+        explanation:
+          "OLTP obsluhuje bežné operačné transakcie, OLAP analýzu pre taktické a strategické riadenie. EIS zodpovedá strategickej, MIS taktickej úrovni; TPS spracúva transakcie. (Učebnica, s. 65–67)",
       },
     ],
   },
