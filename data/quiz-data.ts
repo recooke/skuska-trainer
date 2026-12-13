@@ -1802,7 +1802,7 @@ export const quizData: QuizData = {
     questions: [
       {
         id: 1,
-        type: "multiple",
+        type: "single",
         text: "Hybridný cloud je tvorený z cloudov:",
         options: [
           { id: "a", text: "Public + Private" },
@@ -1810,9 +1810,9 @@ export const quizData: QuizData = {
           { id: "c", text: "Government + Community" },
           { id: "d", text: "Community + Private" },
         ],
-        correctAnswers: ["a", "d"],
+        correctAnswers: ["a"],
         explanation:
-          "Hybridný cloud spája privátny cloud s inou samostatnou cloudovou infraštruktúrou (verejnou alebo komunitnou), ktoré sú prepojené a umožňujú prenos dát a aplikácií (definícia NIST). Učebnica medzi modelmi nasadenia uvádza Public, Private, Hybrid, Government a Community cloud.",
+          "Podľa knihy hybridný cloud „poskytuje to najlepšie z modelov privátneho a verejného cloudu“ – citlivé dáta ostávajú v privátnom cloude, podporné služby idú do verejného. Vládny cloud kniha uvádza len ako príklad komunitného cloudu, nie ako súčasť hybridného. (Kniha DTI, s. 88–89)",
       },
       {
         id: 2,
@@ -1826,7 +1826,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a"],
         explanation:
-          "Trojvrstvová architektúra sa skladá z prezentačnej vrstvy (UI), aplikačnej vrstvy (biznis logika) a dátovej vrstvy (databáza). Transportná a relačná vrstva patria do modelu OSI.",
+          "Trojvrstvová architektúra sa skladá z prezentačnej vrstvy (UI), aplikačnej vrstvy (biznis logika) a dátovej vrstvy (databáza). Transportná a relačná vrstva patria do modelu OSI. (Kniha DTI, s. 33 – obr. 5-9: prezentačná, aplikačná a databázová vrstva)",
       },
       {
         id: 3,
@@ -1854,7 +1854,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "c", "d"],
         explanation:
-          "Podľa spôsobu distribúcie dát rozlišujeme systémy s centralizovanými dátami, s opakovanými (replikovanými) dátami a s rozčlenenými (fragmentovanými) dátami.",
+          "Podľa spôsobu distribúcie dát rozlišujeme systémy s centralizovanými dátami, s opakovanými (replikovanými) dátami a s rozčlenenými (fragmentovanými) dátami. (Kniha DTI, s. 39–40 – kap. 5.4 uvádza aj systémy s hierarchiou údajov, s nezávislými, separátnymi a heterogénnymi dátami; „individuálne dáta“ medzi nimi nie sú.)",
       },
       {
         id: 5,
@@ -1882,7 +1882,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a"],
         explanation:
-          "Podľa učebnice tvorí cluster skupina PC vzájomne prepojených sieťou, ktorá pracuje spolu ako paralelný počítač. GRID je definovaný inak – ako spojenie zdrojov geograficky nezávislých uzlov. (Učebnica, s. 53, 64)",
+          "Podľa učebnice tvorí cluster skupina PC vzájomne prepojených sieťou, ktorá pracuje spolu ako paralelný počítač. GRID je definovaný inak – ako spojenie zdrojov geograficky nezávislých uzlov. (Učebnica, s. 53, 64) Kniha DTI (s. 108) tiež uvádza, že klastre sa uplatňujú v paralelných výpočtoch, kým grid je zameraný na distribuované vedecké výpočty z geograficky rozptýlených zdrojov.",
       },
       {
         id: 7,
@@ -1896,7 +1896,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a"],
         explanation:
-          "DHT je distribuované úložisko dvojíc kľúč–hodnota rozložené medzi uzly (napr. Chord, Kademlia), ktoré umožňuje efektívne vyhľadávanie a ukladanie dát.",
+          "Kniha definuje DHT ako distribuovanú databázu, ktorá poskytuje mechanizmus na ukladanie a vyhľadávanie záznamov; je to typický príklad štruktúrovanej prekryvnej siete. „Sledovanie poradia udalostí“ je definícia Vector Clocks. (Kniha DTI, s. 9, 17)",
       },
       {
         id: 8,
@@ -1909,7 +1909,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "b"],
         explanation:
-          "Homogénne DSD majú na všetkých uzloch rovnaký SRBD, heterogénne používajú na uzloch rôzne SRBD.",
+          "Homogénne DSD majú na všetkých uzloch rovnaký SRBD, heterogénne používajú na uzloch rôzne SRBD. (Kniha DTI, s. 26–27 – kap. 5.1 uvádza len homogénne a heterogénne DSD.)",
       },
       {
         id: 9,
@@ -1924,7 +1924,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "b", "e"],
         explanation:
-          "Učebnica uvádza štyri vlastnosti transakcie: atomicita (vykoná sa celá alebo vôbec), izolovaná návratnosť (odvolanie jednej transakcie neovplyvní ostatné), permanentnosť (úspešné zmeny sa zachovajú) a usporiadanosť (výsledok zodpovedá sériovému vykonaniu). Náhodnosť ani ľubovoľné poradie podtransakcií medzi ne nepatria. (Učebnica, s. 27)",
+          "Učebnica uvádza štyri vlastnosti transakcie: atomicita (vykoná sa celá alebo vôbec), izolovaná návratnosť (odvolanie jednej transakcie neovplyvní ostatné), permanentnosť (úspešné zmeny sa zachovajú) a usporiadanosť (výsledok zodpovedá sériovému vykonaniu). Náhodnosť ani ľubovoľné poradie podtransakcií medzi ne nepatria. (Učebnica, s. 27) Kniha DTI (s. 63) uvádza vlastnosti ACID: atomicita, konzistencia, izolácia a trvanlivosť (= permanentnosť).",
       },
       {
         id: 10,
@@ -1936,9 +1936,9 @@ export const quizData: QuizData = {
           { id: "c", text: "Súťaživosť o zdroje" },
           { id: "d", text: "Bezpečnosť" },
         ],
-        correctAnswers: ["a", "b", "c"],
+        correctAnswers: ["a", "b", "c", "d"],
         explanation:
-          "Na snímke „Vlastnosti DSD“ sa uvádza, že procesory sú územne rozložené, distribuované sú dáta aj výpočtové kapacity a procesy vzájomne súťažia o zdroje. K tomu patrí transparentnosť (systém sa javí ako jeden celok) a otvorenosť. Bezpečnosť je samostatná téma (informačná bezpečnosť), nie charakteristika DSD. (Učebnica, s. 2–4)",
+          "Kniha uvádza ako hlavné charakteristiky DS: transparentnosť, zdieľanie zdrojov, otvorenosť, konkurenciu/súperenie o zdroje, škálovateľnosť, odolnosť voči chybám a bezpečnosť. Všetky štyri možnosti sú teda správne. (Kniha DTI, s. 46, kap. 6.1–6.7)",
       },
       {
         id: 11,
@@ -1952,7 +1952,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "b", "c"],
         explanation:
-          "Bežné modely nasadenia sú verejný, privátny, hybridný (a komunitný) cloud. „Blockchain cloud“ nie je model nasadenia.",
+          "Kniha uvádza modely nasadenia Public, Private, Hybrid a Community cloud computing. „Blockchain cloud“ nie je model nasadenia. (Kniha DTI, s. 88–89)",
       },
       {
         id: 12,
@@ -1966,7 +1966,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a", "b"],
         explanation:
-          "Paxos a Raft sú konsenzuálne algoritmy. HTTP je aplikačný protokol a ZooKeeper je koordinačná služba (interne používa protokol ZAB), nie samotný algoritmus.",
+          "Paxos a Raft sú konsenzuálne algoritmy. HTTP je aplikačný protokol a ZooKeeper je koordinačná služba (interne používa protokol ZAB), nie samotný algoritmus. (Kniha DTI, s. 71–72 – kap. 7.1.8 Konsenzusné algoritmy: Raft a Paxos.)",
       },
       {
         id: 13,
@@ -1979,7 +1979,7 @@ export const quizData: QuizData = {
         ],
         correctAnswers: ["a"],
         explanation:
-          "Vo voľne viazaných (loosely coupled) systémoch má každý uzol vlastnú pamäť aj vlastný operačný systém a komunikujú cez sieť. Spoločnú pamäť majú tesne viazané systémy.",
+          "Vo voľne viazaných (loosely coupled) systémoch má každý uzol vlastnú pamäť aj vlastný operačný systém a komunikujú cez sieť. Spoločnú pamäť majú tesne viazané systémy. (Kniha DTI, s. 20: v multipočítačových systémoch má každý stroj vlastnú pamäť a hodiny – voľne viazané; multiprocesorové systémy zdieľajú pamäť – silne viazané.)",
       },
     ],
   },
