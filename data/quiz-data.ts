@@ -2225,8 +2225,14 @@ export const quizData: QuizData = {
         explanation:
           "OLTP obsluhuje bežné operačné transakcie, OLAP analýzu pre taktické a strategické riadenie. EIS zodpovedá strategickej, MIS taktickej úrovni; TPS spracúva transakcie. (Učebnica, s. 65–67)",
       },
+    ],
+  },
+  dtiBookExtra: {
+    title: "DTI – Ďalšie možné otázky",
+    description: "Peter Schmidt: Distribuované spracovanie dát",
+    questions: [
       {
-        id: 18,
+        id: 1,
         type: "multiple",
         text: "Čo je charakteristické pre cloud computing podľa jeho definície?",
         options: [
@@ -2240,7 +2246,7 @@ export const quizData: QuizData = {
           "Fyzická infraštruktúra je pred používateľom skrytá; výpočtový výkon aj disková kapacita sa poskytujú ako služba cez internet pomocou virtualizácie. (Učebnica, s. 39)",
       },
       {
-        id: 19,
+        id: 2,
         type: "multiple",
         text: "Ktoré vlastnosti DDBS sú uvedené na snímkach „Charakteristika vlastností DDBS“?",
         options: [
@@ -2254,7 +2260,7 @@ export const quizData: QuizData = {
           "Učebnica uvádza nezávislosť od fragmentácie, od duplikácie a od umiestnenia dát. Uvádza tiež nezávislosť od centrálneho uzla – závislosť od neho vlastnosťou DDBS nie je. (Učebnica, s. 23–24)",
       },
       {
-        id: 20,
+        id: 3,
         type: "multiple",
         text: "Aké druhy fragmentácie dát uvádza učebný materiál?",
         options: [
@@ -2268,7 +2274,7 @@ export const quizData: QuizData = {
           "Fragmentácia môže byť horizontálna (delenie riadkov), vertikálna (delenie stĺpcov) alebo kombinovaná. Transakčná fragmentácia neexistuje. (Učebnica, s. 27)",
       },
       {
-        id: 21,
+        id: 4,
         type: "multiple",
         text: "Ktoré tvrdenia sú uvedené na snímke „Vlastnosti DSD“?",
         options: [
@@ -2282,7 +2288,7 @@ export const quizData: QuizData = {
           "Procesory sú územne rozložené a prepojené systémom prenosu dát, distribuované sú dáta aj výpočtové kapacity a procesy vzájomne súťažia o zdroje. (Učebnica, s. 4)",
       },
       {
-        id: 22,
+        id: 5,
         type: "multiple",
         text: "Pri centralizovanom spracovaní dát",
         options: [
@@ -2296,7 +2302,7 @@ export const quizData: QuizData = {
           "Centralizované spracovanie prebieha v jednom uzle, v ktorom sú sústredené technické prostriedky, dáta, riadenie aj funkcie aplikácií. (Učebnica, s. 2)",
       },
       {
-        id: 23,
+        id: 6,
         type: "single",
         text: "Čo znamená transparencia DSD?",
         options: [
@@ -2310,7 +2316,7 @@ export const quizData: QuizData = {
           "Transparencia znamená jednotný vonkajší obraz systému – jeho distribuovaná vnútorná štruktúra je pred používateľom skrytá. (Učebnica, s. 2)",
       },
       {
-        id: 24,
+        id: 7,
         type: "single",
         text: "Transparencia umiestnenia umožňuje",
         options: [
@@ -2324,7 +2330,7 @@ export const quizData: QuizData = {
           "Používateľ pristupuje k objektu bez toho, aby vedel, v ktorom uzle je fyzicky uložený. (Učebnica, s. 3)",
       },
       {
-        id: 25,
+        id: 8,
         type: "multiple",
         text: "Pri architektúre klient/server",
         options: [
@@ -2338,7 +2344,7 @@ export const quizData: QuizData = {
           "Klient požaduje službu, server požiadavku spracuje. Servery môžu spolupracovať aj navzájom. (Učebnica, s. 8)",
       },
       {
-        id: 26,
+        id: 9,
         type: "single",
         text: "Na rozdiel od bežnej počítačovej siete sa DSD používateľovi javí ako",
         options: [
@@ -2352,7 +2358,7 @@ export const quizData: QuizData = {
           "DSD sám zabezpečuje riadenie, skrýva umiestnenie uzlov a dát a javí sa ako virtuálny jednopočítačový systém. (Učebnica, s. 8)",
       },
       {
-        id: 27,
+        id: 10,
         type: "multiple",
         text: "Informačná bezpečnosť chráni dáta pred",
         options: [
@@ -2366,7 +2372,7 @@ export const quizData: QuizData = {
           "Informačná bezpečnosť chráni dáta pred stratou, zanesením chýb a zneužitím – nie pred oprávneným čítaním. (Učebnica, s. 10)",
       },
       {
-        id: 28,
+        id: 11,
         type: "multiple",
         text: "Autorizácia určuje",
         options: [
@@ -2380,7 +2386,7 @@ export const quizData: QuizData = {
           "Autorizácia určuje prístupové práva a povolené operácie. Overenie totožnosti (napr. heslom) je autentifikácia. (Učebnica, s. 12)",
       },
       {
-        id: 29,
+        id: 12,
         type: "single",
         text: "Pri symetrickom šifrovaní sa používa",
         options: [
@@ -2394,7 +2400,7 @@ export const quizData: QuizData = {
           "Symetrické šifrovanie používa jeden tajný kľúč na šifrovanie aj dešifrovanie. Pár verejný/súkromný kľúč je asymetrické šifrovanie. (Učebnica, s. 11)",
       },
       {
-        id: 30,
+        id: 13,
         type: "multiple",
         text: "Podľa štruktúry distribuované OS rozlišujeme",
         options: [
@@ -2408,7 +2414,7 @@ export const quizData: QuizData = {
           "Distribuované OS majú monolitické jadro, vrstvovú štruktúru alebo model klient/server. OLAP je analytické spracovanie dát. (Učebnica, s. 14)",
       },
       {
-        id: 31,
+        id: 14,
         type: "single",
         text: "Distribuovaný databázový systém je",
         options: [
@@ -2422,7 +2428,7 @@ export const quizData: QuizData = {
           "DDBS je množina logicky zviazaných lokálnych databáz v uzloch prepojených sieťou. (Učebnica, s. 22)",
       },
       {
-        id: 32,
+        id: 15,
         type: "multiple",
         text: "Lokálna autonómia DDBS znamená, že",
         options: [
@@ -2436,7 +2442,7 @@ export const quizData: QuizData = {
           "Uzol riadi vlastné činnosti a zodpovedá za ochranu a integritu svojich dát, ktoré však môžu byť dostupné aj z iných uzlov. (Učebnica, s. 23)",
       },
       {
-        id: 33,
+        id: 16,
         type: "multiple",
         text: "K základným komponentom funkčného modelu DSRBD patria",
         options: [
@@ -2450,7 +2456,7 @@ export const quizData: QuizData = {
           "Používateľský procesor (UP) interpretuje požiadavky, kontroluje práva a globálne optimalizuje dopyt. Dátový procesor (DP) zabezpečuje lokálny prístup, konzistenciu a fyzickú prácu s databázou. (Učebnica, s. 25–26)",
       },
       {
-        id: 34,
+        id: 17,
         type: "single",
         text: "Kde je podľa snímky „Efektívne spracovanie požiadavky“ umiestnený replikovaný katalóg slovníka dát?",
         options: [
@@ -2464,7 +2470,7 @@ export const quizData: QuizData = {
           "Replikovaný katalóg je v každom uzle. Centralizovaný katalóg je v jednom uzle, lokálny má každý uzol vlastný. (Učebnica, s. 26)",
       },
       {
-        id: 35,
+        id: 18,
         type: "single",
         text: "Globálna (distribuovaná) transakcia",
         options: [
@@ -2478,7 +2484,7 @@ export const quizData: QuizData = {
           "Globálna transakcia pracuje so zdrojmi viacerých uzlov. Lokálna transakcia je obmedzená na jeden uzol. (Učebnica, s. 28)",
       },
       {
-        id: 36,
+        id: 19,
         type: "multiple",
         text: "Úlohou modulu riadenia transakcií je",
         options: [
@@ -2492,7 +2498,7 @@ export const quizData: QuizData = {
           "Modul analyzuje transakciu, rozdelí ju na podtransakcie, spojí medzivýsledky a odovzdá výsledok. Operačný systém nenahrádza. (Učebnica, s. 28)",
       },
       {
-        id: 37,
+        id: 20,
         type: "single",
         text: "Optimistické metódy synchronizácie sú vhodné najmä",
         options: [
@@ -2506,7 +2512,7 @@ export const quizData: QuizData = {
           "Optimistický prístup predpokladá zriedkavé konflikty – kontroluje ich až pri zápise namiesto vopred zamknutého objektu. (Učebnica, s. 30)",
       },
       {
-        id: 38,
+        id: 21,
         type: "multiple",
         text: "Pri dvojfázovom potvrdzovacom protokole (2PC)",
         options: [
@@ -2520,7 +2526,7 @@ export const quizData: QuizData = {
           "V prvej fáze čiastkové transakcie hlásia primárnej transakcii úspech alebo neúspech. V druhej fáze sa pri úspechu všetkých vykoná Commit, inak Rollback. (Učebnica, s. 31)",
       },
       {
-        id: 39,
+        id: 22,
         type: "multiple",
         text: "K nevýhodám distribuovaného aplikačného podsystému patria",
         options: [
@@ -2534,7 +2540,7 @@ export const quizData: QuizData = {
           "Distribuované aplikácie sú náročnejšie na synchronizáciu dát, riadenie transakcií, ochranu dát a správu. (Učebnica, s. 35)",
       },
       {
-        id: 40,
+        id: 23,
         type: "multiple",
         text: "Remote Procedure Call (RPC) umožňuje",
         options: [
@@ -2548,7 +2554,7 @@ export const quizData: QuizData = {
           "RPC umožňuje volať vzdialenú procedúru ako lokálnu – miesto vykonania je skryté. Bezpečnostné mechanizmy nenahrádza. (Učebnica, s. 38)",
       },
       {
-        id: 41,
+        id: 24,
         type: "single",
         text: "Ktorý model poskytuje CPU, RAM, dátový priestor a sieťové služby ako infraštruktúru?",
         options: [
@@ -2562,7 +2568,7 @@ export const quizData: QuizData = {
           "IaaS poskytuje výpočtovú, sieťovú a úložnú infraštruktúru. PaaS je vývojová platforma, SaaS hotový softvér, TEaaS testovacie prostredie. (Učebnica, s. 43–45, 51)",
       },
       {
-        id: 42,
+        id: 25,
         type: "single",
         text: "PaaS (Platform as a Service) poskytuje",
         options: [
@@ -2576,7 +2582,7 @@ export const quizData: QuizData = {
           "PaaS poskytuje prostredie pre celý životný cyklus aplikácie – návrh, vývoj, testovanie a nasadenie – bez lokálnej inštalácie platformy. (Učebnica, s. 45)",
       },
       {
-        id: 43,
+        id: 26,
         type: "multiple",
         text: "Pre SaaS je charakteristické",
         options: [

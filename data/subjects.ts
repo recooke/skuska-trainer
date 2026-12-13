@@ -19,6 +19,7 @@ export const subjects: Subject[] = [
     tests: [
       { mode: "dti", label: "Testy z minulého roka" },
       { mode: "dtiBook", label: "Otázky z učebnice" },
+      { mode: "dtiBookExtra", label: "Ďalšie možné otázky" },
     ],
   },
   {
