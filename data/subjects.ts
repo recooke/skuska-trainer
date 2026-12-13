@@ -17,7 +17,7 @@ export const subjects: Subject[] = [
     description: "Distribuované technológie",
     archived: false,
     tests: [
-      { mode: "dti", label: "Testy z minulého roka" },
+      { mode: "dti", label: "Otázky z prvej prednášky" },
       { mode: "dtiBook", label: "Otázky z učebnice" },
       { mode: "dtiBookExtra", label: "Ďalšie možné otázky" },
     ],

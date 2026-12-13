@@ -1797,7 +1797,7 @@ export const quizData: QuizData = {
     ],
   },
   dti: {
-    title: "DTI – Testy z minulého roka",
+    title: "DTI – Otázky z prvej prednášky",
     description: "Distribuované technológie",
     questions: [
       {
